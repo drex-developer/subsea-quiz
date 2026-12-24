@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>IWCF &amp; IADC quiz subsea</title>
+<meta name="description" content="Quiz på Supervisor-nivå for trykkontroll-eksamen (IWCF og IADC) med subsea-BOP. Laget av Drex Developing.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><meta name="theme-color" content="#0c5763">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1d);--ink:light-dark(#14262a,#e9f0f0);--mut:light-dark(#4d6166,#a5b7ba);--line:light-dark(#cbd6d7,#2f464b);--sea:light-dark(#0c5763,#0a3f48);--btn:light-dark(#fff,#14282d);--act:light-dark(#c9330d,#d63f17);--ok:light-dark(#0d6b41,#6fd6a2);--okb:light-dark(#e0f3e8,#123a29);--bad:light-dark(#ac1f2d,#ff9a9f);--badb:light-dark(#fbe5e6,#451c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;text-wrap:balance}h1:focus{outline:0}
+h2{font-size:24px;line-height:1.2;margin:36px 0 12px}p{max-width:62ch;margin:0 0 14px}
+.fine{font-size:15px;color:var(--mut)}
+button{font:600 17px/1.25 Barlow,"Segoe UI",Roboto,sans-serif;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:6px;background:var(--btn);color:var(--ink);cursor:pointer}
+button:disabled{cursor:default;opacity:.55}.go{background:var(--act);border-color:var(--act);color:#fff}
+:focus-visible{outline:3px solid light-dark(#0a7f93,#6fd3e3);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.hero{background:var(--sea);color:#fff;padding-block:clamp(24px,4vw,48px)}.hero .fine{color:#cfe3e6;margin:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:center}.gauge{width:100%;display:block}
+.hero :focus-visible{outline-color:#fff}
+.body{padding-block:1px 48px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px}
+.topic{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.topic span{font-weight:500;color:var(--mut)}
+.topic i,.bar i{grid-column:1/-1;height:8px;background:var(--line);display:block}.topic u,.bar u{display:block;height:100%;background:light-dark(#13804f,#4cc088)}
+.hist{list-style:none;padding:0;margin:0;max-width:520px}.hist li{display:grid;grid-template-columns:1fr 5em 7em;padding:10px 0;border-bottom:1px solid var(--line)}
+details{margin:18px 0;border-top:1px solid var(--line)}summary{padding:12px 0;font-weight:600;cursor:pointer}.rev{margin:0}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:500}
+.bar{background:var(--sea);color:#fff;position:sticky;top:0;z-index:1}.bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px;font-variant-numeric:tabular-nums}.bar button{background:none;color:#fff;border-color:#7fa9b0;min-height:44px;padding:8px 14px;font-size:16px}.bar i{height:5px;background:#0003}.bar u{background:#fff}
+.q{max-width:760px;padding-block:28px 60px}.q h1{font-size:clamp(23px,4vw,30px);line-height:1.25;margin-bottom:20px;font-weight:600}
+.opts{display:grid;gap:10px;margin-bottom:12px}.opts button{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center;text-align:left;font-weight:500;min-height:56px;opacity:1}
+kbd{font:600 16px/32px Barlow,sans-serif;text-align:center;border-radius:50%;background:light-dark(#e3eaeb,#29434a)}
+.opts [aria-pressed=true],.opts .set{border-color:light-dark(#0c5763,#6fd3e3);box-shadow:inset 0 0 0 1px light-dark(#0c5763,#6fd3e3)}
+.opts .ok,.fasit.ok{background:var(--okb);border-color:var(--ok);box-shadow:none}.opts .bad,.fasit.bad{background:var(--badb);border-color:var(--bad);box-shadow:none}
+em{font-style:normal;font-weight:700}.ok em,em.ok,.ok>b{color:var(--ok)}.bad em,em.bad,.bad>b{color:var(--bad)}
+.fasit{padding:16px 18px;border-radius:6px;margin-top:16px}.fasit>b{font-size:20px}.fasit p{margin:6px 0 0}
+label{font-weight:600}.num{display:flex;gap:12px;align-items:center;margin:8px 0}input{flex:1;max-width:420px;font:500 22px Barlow,sans-serif;padding:12px 14px;border:2px solid var(--mut);border-radius:6px;background:var(--btn);color:var(--ink)}
+footer{display:flex;align-items:center;gap:10px;padding-block:18px 28px;color:var(--mut);font-size:15px}footer svg{flex:none}footer b{font-weight:600}a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}.gauge{max-width:270px;margin:auto;order:-1}.hero .acts button{flex:1 1 45%}}
+</style></head><body><div id="app"><h1>IWCF &amp; IADC quiz subsea</h1></div>
+<footer class="in"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 3h10a13 13 0 0 1 0 26H5z" fill="currentColor"/><path d="M11 9l9 7-9 7z" fill="var(--bg)"/></svg><span>Laget av <b>Drex Developing</b></span></footer>
+<script>
+// Emner: g grunnbegreper, s sko, k kick, i innestenging, m kill-metoder, r regning
+const TOPICS = { g:'Grunnbegreper og trykk', s:'LOT, FIT og MAASP', k:'Kick og varselsignaler', i:'Innestenging og barrierer', m:'Kill-metoder', r:'Regning og kill sheet' };
+
+// Flervalg: [id, emne, spørsmål, [riktig svar først, så tre feil], forklaring]. Behold id-ene: fremgangen er lagret på dem.
+const MC = [
+['g1','g','Hva bestemmer det hydrostatiske trykket i en brønn?',['Slamvekt og vertikal dybde (TVD)','Slamvekt og målt dybde (MD)','Slamvolum og hulldiameter','Pumperate og vertikal dybde (TVD)'],'P = 0,0981 × ρ × TVD. Målt dybde og hulldiameter spiller ingen rolle.'],
+['g2','g','To brønner har samme slamvekt og samme TVD, men den ene er avviksboret og har 1200 m lengre MD. Hva er riktig om hydrostatisk trykk på bunn?',['Det er likt i begge brønnene','Det er høyest i den avviksborede brønnen','Det er lavest i den avviksborede brønnen','Det kan ikke sammenlignes uten hulldiameteren'],'Bare vertikal dybde teller. MD brukes til volum og slag, ikke til hydrostatisk trykk.'],
+['g3','g','Hvilken slamvekt tilsvarer omtrent normalt poretrykk i Nordsjøen?',['1,03–1,07 sg','0,85–0,95 sg','1,20–1,30 sg','1,45–1,55 sg'],'Normalt poretrykk tilsvarer en vannkolonne fra overflaten, ca. 0,101–0,105 bar/m.'],
+['g4','g','Hvilken mekanisme gir typisk unormalt høyt poretrykk?',['Rask sedimentasjon som stenger vann inne','Langvarig produksjon fra reservoaret','Lav pumperate over lang tid','Stor hulldiameter i skiferen'],'Dette kalles underkompaksjon. Produksjon gir motsatt virkning: depletert reservoar og undertrykk.'],
+['g5','g','Hva skjer med bunnhullstrykket når pumpene stoppes i en åpen brønn?',['Det faller med friksjonstapet i ringrommet','Det faller med hele pumpetrykket','Det øker med friksjonstapet i ringrommet','Det endrer seg ikke'],'Under sirkulasjon er BHP hydrostatisk trykk pluss ringromsfriksjon (ECD). Uten sirkulasjon er bare hydrostatikken igjen.'],
+['g6','g','Hva er ECD?',['Ekvivalent slamvekt under sirkulasjon','Slamvekten som måles i pit','Slamvekten som trengs for å drepe brønnen','Største slamvekt skoen tåler'],'ECD tar med friksjonstapet i ringrommet i tillegg til slammets densitet.'],
+['g7','g','Hvordan påvirkes BHP når du trekker strengen for fort?',['Det synker på grunn av swab','Det øker på grunn av surge','Det er uendret så lenge hullet er fullt','Det synker bare hvis pumpene går'],'Trekking av rør gir swab-trykk som trekkes fra hydrostatikken. Surge oppstår når røret kjøres inn.'],
+['g8','g','Hva er primærbarrieren under konvensjonell boring?',['Slamsøylen','Annular-ventilen','Casing og sement','Choke manifold'],'Primær brønnkontroll er hydrostatisk overbalanse fra slamsøylen. BOP med utstyr er sekundær.'],
+['g9','g','Hva er trykkvinduet, eller slamvinduet?',['Området mellom poretrykk og bruddtrykk','Området mellom SIDPP og SICP','Området mellom ICP og FCP','Området mellom statisk trykk og pumpetrykk'],'Brønntrykket må være høyere enn poretrykket og lavere enn bruddtrykket.'],
+['g10','g','Hvilken situasjon hører til tertiær brønnkontroll?',['Avlastningsbrønn etter tap av primær og sekundær kontroll','Innestenging med annular','Sirkulering av kick gjennom choke','Vekting av slammet før et kjent overtrykk'],'Tertiære tiltak brukes når både primær og sekundær kontroll er tapt.'],
+
+['s1','s','Hva er forskjellen på LOT og FIT?',['LOT går til formasjonen tar væske, FIT stopper ved et bestemt trykk','FIT går til formasjonen tar væske, LOT stopper ved et bestemt trykk','LOT tester casingen, FIT tester sementen','LOT gjøres i åpent hull, FIT bare inne i casing'],'FIT bekrefter bare at formasjonen tåler testtrykket. Den egentlige grensen er fortsatt ukjent.'],
+['s2','s','Hvordan ser du leak-off-punktet på plottet av trykk mot volum?',['Kurven slutter å være en rett linje','Trykket faller til null','Kurven blir brattere','Trykket er det samme fra starten'],'Når formasjonen begynner å ta væske, øker trykket mindre for hvert pumpet volum.'],
+['s3','s','Når må MAASP regnes på nytt?',['Hver gang slamvekten endres','Hver gang pumperaten endres','Bare når ny casing er satt','Bare etter et kick'],'MAASP = (ρmaks − ρslam) × 0,0981 × TVD sko. Tyngre slam gir lavere MAASP.'],
+['s4','s','Hva skjer med MAASP når slamvekten økes?',['Den blir lavere','Den blir høyere','Den er uendret','Den blir lik SIDPP'],'Slammet bruker mer av styrken ved skoen, så det er mindre igjen til overflatetrykk.'],
+['s5','s','Når slutter MAASP ved skoen å være en gyldig grense under en kill?',['Når gassen har passert skoen','Når pumpen når kill rate','Når kill-slammet når bit','Når SICP blir høyere enn SIDPP'],'MAASP forutsetter at ringrommet over skoen er fullt av gjeldende slam.'],
+['s6','s','Hvor antar man vanligvis at det svakeste punktet i åpent hull er?',['Rett under siste casingsko','Ved bit','Midt i åpent hull','Rett under BOP'],'Derfor tar man LOT eller FIT etter å ha boret noen få meter ny formasjon under skoen.'],
+['s7','s','Hva er kick-toleranse?',['Største influks som kan sirkuleres ut uten brudd ved skoen','Største pit gain som alarmen tillater','Høyeste SICP som BOP er testet til','Største overbalanse slammet kan gi'],'Den beregnes for en gitt underbalanse og oppdateres for hver seksjon.'],
+['s8','s','Du har tatt en FIT til 1,60 sg EMW. Hva vet du?',['Formasjonen ved skoen tåler minst 1,60 sg','Formasjonen ved skoen sprekker ved 1,60 sg','Poretrykket er 1,60 sg','Slamvekten må være minst 1,60 sg'],'FIT stoppes før leak-off. Den gir en nedre bekreftelse, ikke selve bruddgrensen.'],
+
+['k1','k','Hvilket tegn er en positiv kick-indikator?',['Returflow øker mens pumperaten er uendret','ROP øker brått','Torque og drag øker','Bakgrunnsgassen øker'],'Økt returflow, pit gain og flow med pumpene av er positive indikatorer. De andre er varselsignaler som krever flowcheck.'],
+['k2','k','Du får et drilling break. Hva er riktig første tiltak?',['Stopp og ta flowcheck','Bor videre og følg med på gassen','Øk slamvekten med en gang','Start Driller’s Method'],'Drilling break er et varselsignal. Flowchecken avgjør om brønnen må stenges inn.'],
+['k3','k','Hva er en vanlig årsak til kick under tripping ut?',['Hullet fylles ikke riktig','Slammet er for tungt','Pumpetrykket er for høyt','Røret trekkes for sakte'],'Når stål trekkes ut, synker slamnivået. Følg trip tank mot beregnet fortrengning.'],
+['k4','k','Du trekker rør, og hullet tar mindre væske enn beregnet. Hva er den viktigste mistanken?',['Formasjonsvæske strømmer inn','Du har tapt sirkulasjon','Røret er delvis tett','Slammet er for tungt'],'Volumet av stålet erstattes av noe annet enn ditt eget slam, for eksempel swabbet influks.'],
+['k5','k','Hvilket forhold øker faren for swabbing?',['Balled BHA og liten klaring','Lav viskositet og stor klaring','Lav trekkehastighet','Rent og åpent hull'],'Høy trekkehastighet, liten klaring, høy viskositet og balled BHA øker swab-trykket.'],
+['k6','k','Pumpetrykket faller og SPM øker uten at noe er justert. Hva kan det tyde på?',['Lettere væske i ringrommet','Tyngre slam i ringrommet','At choken er stengt','At bruddtrykket har økt'],'Lett influks gir ubalanse mellom streng og ringrom. En washout kan gi lignende tegn, så ta flowcheck.'],
+['k7','k','Hvorfor kan tapt sirkulasjon føre til kick?',['Slamnivået synker, og hydrostatisk trykk faller','Slammet blir tyngre når det tapes','Friksjonstrykket øker i ringrommet','Poretrykket øker når formasjonen tar væske'],'Et kick kan komme fra en annen sone når væskesøylen blir kortere.'],
+['k8','k','Brønnen gir slam tilbake etter tidligere tap. Du er usikker på om det er ballooning. Hva gjør du?',['Behandler det som et kick','Lar det flowe til det stopper','Senker slamvekten','Fortsetter boringen med lavere rate'],'Er du i tvil, er det et kick til det motsatte er vist.'],
+['k9','k','Hvorfor er rask deteksjon og innestenging så viktig?',['Liten influks gir lavere trykk under killen','Liten influks gjør formasjonstrykket lavere','Da slipper du å beregne kill-slamvekt','Da blir SIDPP høyere enn SICP'],'Mindre influkshøyde gir lavere SICP og mindre belastning ved skoen.'],
+['k10','k','Hvorfor kan en brønn begynne å flowe mens sementen herder?',['Sementen mister hydrostatisk trykk','Sementen øker poretrykket','Sementen utvider seg og løfter slammet','Sementen gjør slammet tyngre'],'Når sementen går fra væske til fast stoff, overfører den ikke lenger fullt hydrostatisk trykk.'],
+['k11','k','Under tripping ut har hullet tatt 0,3 m³ mindre enn beregnet. Flowchecken er negativ. Hva er riktig videre?',['Gå tilbake til bunn og sirkuler bottoms up','Fortsett å trekke, siden brønnen ikke flower','Trekk raskere for å bli ferdig','Pump inn 0,3 m³ og fortsett å trekke'],'Avviket kan være swabbet influks. Den må sirkuleres ut kontrollert, selv om brønnen er statisk nå.'],
+
+['i1','i','Hva kjennetegner hard shut-in?',['Choken er stengt når BOP stenges','Choken er åpen når BOP stenges','BOP stenges før pumpene stoppes','Blind/shear ram brukes alltid'],'Ved soft shut-in står choken åpen og stenges etter BOP.'],
+['i2','i','Hva er hovedfordelen med hard shut-in sammenlignet med soft?',['Mindre influks','Lavere trykkstøt','Lavere SIDPP','Høyere MAASP'],'Brønnen stenges raskere. Ulempen er et teoretisk høyere trykkstøt.'],
+['i3','i','Hvorfor brukes SIDPP, og ikke SICP, til å beregne kill-slamvekt?',['Borestrengen er full av slam med kjent densitet','SIDPP er alltid det høyeste trykket','SICP påvirkes av pumperaten','SIDPP viser trykket ved skoen'],'Ringrommet inneholder influks med ukjent densitet og høyde.'],
+['i4','i','Hvorfor er SICP normalt høyere enn SIDPP?',['Influksen i ringrommet er lettere enn slammet','Ringrommet har større diameter','Casingen er kortere enn borestrengen','Choken gir ekstra friksjon'],'Lettere væske i ringrommet gir lavere hydrostatikk der, og overflatetrykket må være høyere.'],
+['i5','i','SIDPP og SICP øker like mye og jevnt lenge etter at trykkene var stabile. Hva skjer?',['Gass migrerer oppover','Formasjonstrykket øker','Slammet blir tyngre','Skoen har sprukket'],'Gassen stiger uten å få ekspandere. BHP og trykket ved skoen øker hvis ingenting gjøres.'],
+['i6','i','Brønnen flower under tripping. Hva installerer du først på strengen?',['Åpen full-opening safety valve (FOSV)','Stengt full-opening safety valve (FOSV)','Inside-BOP (grey valve)','Ny bit sub med float'],'En åpen FOSV kan stikkes mot flow og deretter stenges. Inside-BOP kan settes over etterpå.'],
+['i7','i','Det er float-ventil i strengen. Hvordan finner du SIDPP?',['Pump sakte til floaten åpner, og les trykket der','Les SICP og trekk fra pit gain','Åpne choken til DP-manometeret viser null','Vent til SIDPP og SICP er like'],'Når SICP begynner å øke, har floaten åpnet. DP-trykket ved det punktet er SIDPP.'],
+['i8','i','Du bleeder et lite volum, og SIDPP faller og blir stabilt på et lavere nivå. Hva viser det?',['Det var innestengt trykk','Brønnen har fått et nytt kick','Skoen har sprukket','Floaten er plugget'],'Trapped pressure gir for høy SIDPP og dermed for høy beregnet kill-slamvekt.'],
+['i9','i','Hvilken sekundærbarriere har du under boring etter NORSOK D-010?',['Casing, sement, wellhead og BOP','Slamsøylen alene','Trip tank og pit-alarm','Borestrengen og bit'],'Væskesøylen er primærbarrieren. To uavhengige, testede barrierer skal være på plass.'],
+['i10','i','Hva gjelder når en barriere er brukt eller svekket?',['Den må gjenopprettes før arbeidet fortsetter','Arbeidet kan fortsette ut skiftet','Arbeidet kan fortsette hvis pit er stabil','Den kan erstattes av hyppigere flowcheck'],'Med én barriere igjen er neste feil nok til å miste kontrollen.'],
+['i11','i','Hva skal registreres etter innestenging under boring?',['SIDPP, SICP, pit gain og klokkeslett','Bare SICP og ROP','ECD, torque og drag','LOT, FIT og MAASP'],'Les trykkene hvert minutt til de stabiliserer seg.'],
+
+['m1','m','Hva er felles for Driller’s Method og Wait and Weight?',['Bunnhullstrykket holdes konstant','Casingtrykket holdes konstant hele tiden','Begge trenger to sirkulasjoner','Kill-slam brukes fra første slag'],'Begge holder BHP litt over formasjonstrykket ved å styre choken.'],
+['m2','m','Hva holder du konstant mens pumpen bringes opp til kill rate?',['Casingtrykket','DP-trykket','Pumpetrykket','Chokeåpningen'],'DP-trykket endres av friksjon når pumpen starter, så det kan ikke være referanse.'],
+['m3','m','Hva holder du konstant i første sirkulasjon med Driller’s Method, etter at pumpen er på kill rate?',['DP-trykket på ICP','DP-trykket på FCP','Casingtrykket på SICP','Chokeåpningen'],'Opprinnelig slam i strengen betyr at ICP gir konstant BHP til influksen er ute.'],
+['m4','m','Hva skal trykkene vise når første sirkulasjon i Driller’s Method er vellykket og brønnen stenges inn?',['SIDPP = SICP = opprinnelig SIDPP','SIDPP = SICP = 0','SICP er høyere enn SIDPP','SIDPP = ICP og SICP = FCP'],'Influksen er ute, men slammet er fortsatt for lett.'],
+['m5','m','Etter første sirkulasjon er SIDPP 30 bar og SICP 38 bar. Hva er mest sannsynlig?',['Det er fortsatt influks i ringrommet','Kill-slammet er for tungt','Brønnen er drept','Borestrengen er plugget'],'Trykkene skal være like. Fortsett sirkulasjonen til SICP = SIDPP.'],
+['m6','m','Hvordan skal DP-trykket oppføre seg når kill-slam pumpes til bit i Wait and Weight?',['Falle fra ICP til FCP','Være konstant på ICP','Stige fra FCP til ICP','Falle fra ICP til null'],'Tyngre slam i strengen gir mer hydrostatikk. Følg trykkplanen slag for slag.'],
+['m7','m','Hva holder du konstant fra kill-slammet når bit til det er på overflaten?',['DP-trykket på FCP','DP-trykket på ICP','Casingtrykket på SICP','Pit-volumet'],'Strengen er full av kill-slam, så konstant FCP gir konstant BHP.'],
+['m8','m','Under en gass-kill åpner du choken mer. Hva skjer?',['DP-trykk og BHP faller','DP-trykk og BHP øker','DP-trykket faller, BHP øker','Bare casingtrykket endres'],'Mindre mottrykk virker i hele brønnen. For lav BHP kan gi ny influks.'],
+['m9','m','Når gir Wait and Weight lavere trykk ved skoen enn Driller’s Method?',['Når kill-slam når ringrommet før gassen når skoen','Når gassen passerer skoen før kill-slam når bit','Når volumet i strengen er større enn i åpent hull','Alltid, uansett volum'],'Strengvolumet må være mindre enn ringromsvolumet i åpent hull. Ellers er fordelen ved skoen borte.'],
+['m10','m','Hva er en fordel med Driller’s Method?',['Den kan starte uten å vente på vektet slam','Den trenger bare én sirkulasjon','Den gir alltid lavest trykk ved skoen','Den kan brukes uten pumpe'],'Ulempene er to sirkulasjoner og lengre tid under trykk.'],
+['m11','m','Når er volumetrisk metode aktuell?',['Når du ikke kan sirkulere og gass migrerer','Når influksen er saltvann og står stille','Når kill-slammet er ferdig vektet','Når SIDPP og SICP er null'],'For eksempel når strengen er ute av hullet eller plugget, eller pumpene har sviktet.'],
+['m12','m','Når er trykket ved skoen normalt høyest under utsirkulering av gass?',['Når toppen av gassen når skoen','Når gassen når overflaten','Når pumpen startes','Når kill-slam når overflaten'],'Da er gasshøyden i åpent hull størst. Etterpå faller trykket ved skoen.'],
+['m13','m','Hva er bullheading?',['Å pumpe influksen tilbake i formasjonen','Å kjøre røret inn i stengt brønn','Å bytte gass med slam på toppen av brønnen','Å sirkulere uten choke'],'Det kan være aktuelt ved H₂S eller svært stor influks. Bruddtrykk og trykkrating setter grensen.'],
+['m14','m','Hva må bleedes av når du stripper rør inn i en stengt brønn?',['Volumet av rørets lukkede deplasement','Bare volumet av stålet i røret','Hele pit gain på nytt','Ingenting så lenge SICP er stabil'],'Migrerer det gass, må du i tillegg korrigere volumetrisk.'],
+['m15','m','Hva brukes lubricate and bleed til?',['Å erstatte gass øverst i brønnen med slam','Å smøre røret før stripping','Å finne SIDPP med float','Å teste BOP med lavt trykk'],'Pump inn et kjent volum, la det synke gjennom gassen, og bleed trykket tilsvarende hydrostatikken.'],
+['m16','m','DP-manometeret reagerer ikke straks når du justerer choken i en 3000 m dyp brønn. Hva gjør du?',['Venter ca. 20 sekunder før du justerer igjen','Justerer mer med en gang','Stenger choken helt','Øker pumperaten'],'Regn omtrent 2 sekunder per 300 m. Utålmodighet gir lett overkorrigering.'],
+['m17','m','Beregnet ICP er 55 bar, men DP-manometeret viser 62 bar på kill rate. Casingtrykket ble holdt riktig. Hva gjør du?',['Sjekker for feil og bruker 62 bar som ICP','Åpner choken til DP viser 55 bar','Stenger choken til DP viser 70 bar','Fortsetter med FCP fra den gamle beregningen'],'Avviket skyldes ofte unøyaktig SCR. Regn FCP på nytt med korrigert SCR = 62 − SIDPP.'],
+['r1','r','Beregnet kill-slamvekt er 1,4019 sg. Hvilken verdi bruker du?',['1,41 sg','1,40 sg','1,39 sg','1,50 sg'],'Kill-slamvekt rundes alltid opp til neste 0,01 sg. 1,40 ville gitt underbalanse.'],
+['r2','r','Influksgradienten er beregnet til 0,026 bar/m. Hva slags influks er det?',['Gass','Olje','Saltvann','Ferskvann'],'Under ca. 0,05 bar/m er gass, 0,05–0,09 olje eller blanding, over ca. 0,09 saltvann.'],
+['r3','r','Hvilken formel gir FCP?',['SCR-trykk × kill-slamvekt / opprinnelig slamvekt','SCR-trykk + SIDPP','SCR-trykk × opprinnelig slamvekt / kill-slamvekt','SIDPP × kill-slamvekt / opprinnelig slamvekt'],'SCR-trykk + SIDPP er ICP. FCP er bare friksjon, justert for tyngre slam.'],
+['r4','r','Gassvolumet er 1 m³ ved 400 bar. Omtrent hvor stort er det ved 100 bar etter Boyles lov?',['4 m³','0,25 m³','2 m³','40 m³'],'P1 × V1 = P2 × V2, altså 400 × 1 / 100 = 4 m³.'],
+];
+
+// Rekkefølge: [id, emne, spørsmål, steg i riktig rekkefølge, forklaring]
+const ORD = [
+['o1','i','Sett hard shut-in under boring i riktig rekkefølge.',['Stopp rotasjon og løft til space-out','Stopp pumpene og ta flowcheck','Steng BOP','Åpne HCR på chokelinjen','Varsle toolpusher og company man','Registrer SIDPP, SICP, pit gain og tid'],'Choken står allerede stengt. Riggens egen godkjente prosedyre går alltid foran.'],
+['o2','i','Sett shut-in under tripping i riktig rekkefølge.',['Sett strengen i slips','Monter åpen FOSV','Steng FOSV','Steng BOP','Åpne failsafe på choke line','Varsle, og registrer SICP og pit gain'],'Strengen sikres først, så ringrommet. Riggens egen godkjente prosedyre går alltid foran.'],
+['o3','m','Sett Wait and Weight i riktig rekkefølge.',['Steng inn og les stabile trykk','Vekt opp slammet til KMW','Kjør pumpen opp med konstant casingtrykk','La DP falle fra ICP til FCP til slammet når bit','Hold FCP til kill-slam er på overflaten'],'Én sirkulasjon, og trykkplanen følges mens kill-slammet går ned strengen.'],
+['o4','m','Sett Driller’s Method i riktig rekkefølge.',['Kjør pumpen opp med konstant casingtrykk','Hold ICP til influksen er ute','Steng inn og sjekk at SIDPP = SICP','Pump kill-slam til bit med konstant casingtrykk','Hold FCP til kill-slam er på overflaten'],'Første sirkulasjon fjerner influksen, andre dreper brønnen.'],
+];
+
+// Regneoppgaver med nye tall hver gang. r(min,maks,steg) gir et tilfeldig tall.
+const nf = (x,d=1) => x.toLocaleString('nb-NO',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/\u00a0/g,' ');
+const K = 0.0981, up = x => Math.ceil(x*100-1e-7)/100;
+const pct = (a,p=.01) => ({a, lo:a-Math.abs(a)*p, hi:a+Math.abs(a)*p});
+const GEN = {
+n1:r=>{const m=r(1.1,1.8,.05),d=r(1500,4500,100),a=K*m*d;return{q:`Hva er hydrostatisk trykk ved ${d} m TVD med ${nf(m,2)} sg slam?`,u:'bar',d:1,...pct(a),e:`0,0981 × ${nf(m,2)} × ${d} = ${nf(a)} bar`}},
+n2:r=>{const m=r(1.15,1.6,.05),d=r(2000,4000,100),s=r(15,60,5),a=s+K*m*d;return{q:`Stengt inne med SIDPP ${s} bar. Slamvekten er ${nf(m,2)} sg og TVD er ${d} m. Hva er formasjonstrykket?`,u:'bar',d:1,...pct(a,.005),e:`${s} + 0,0981 × ${nf(m,2)} × ${d} = ${nf(a)} bar`}},
+n3:r=>{const m=r(1.15,1.6,.05),d=r(2000,4000,100),s=r(20,60,5),x=m+s/(K*d),a=up(x);return{q:`SIDPP er ${s} bar, slamvekten ${nf(m,2)} sg og TVD ${d} m. Hva blir kill-slamvekten? Rund opp til nærmeste 0,01 sg.`,u:'sg',d:2,a,lo:a-.0001,hi:a+.0001,e:`${nf(m,2)} + ${s} / (0,0981 × ${d}) = ${nf(x,4)}, rundes opp til ${nf(a,2)} sg`}},
+n4:r=>{const m=r(1.2,1.45,.05),x=m+r(.2,.45,.05),d=r(1200,2600,100),a=(x-m)*K*d;return{q:`Maks slamvekt ved skoen er ${nf(x,2)} sg. Skoen står på ${d} m TVD, og slamvekten er ${nf(m,2)} sg. Hva er MAASP?`,u:'bar',d:1,...pct(a),e:`(${nf(x,2)} − ${nf(m,2)}) × 0,0981 × ${d} = ${nf(a)} bar`}},
+n5:r=>{const m=r(1.05,1.3,.05),d=r(1200,2600,100),p=r(50,120,5),a=m+p/(K*d);return{q:`LOT ga ${p} bar på overflaten med ${nf(m,2)} sg slam. Skoen står på ${d} m TVD. Hva er maks ekvivalent slamvekt?`,u:'sg',d:2,a,lo:a-.0105,hi:a+.0055,e:`${nf(m,2)} + ${p} / (0,0981 × ${d}) = ${nf(a,3)} sg. I et kill sheet rundes den ned.`}},
+n6:r=>{const p=r(18,45,1),s=r(15,60,5),a=p+s;return{q:`SCR-trykket er ${p} bar og SIDPP er ${s} bar. Hva er ICP?`,u:'bar',d:0,a,lo:a-.1,hi:a+.1,e:`${p} + ${s} = ${a} bar`}},
+n7:r=>{const p=r(20,45,1),m=r(1.2,1.5,.05),k=+(m+r(.05,.15,.01)).toFixed(2),a=p*k/m;return{q:`SCR-trykket er ${p} bar, opprinnelig slamvekt ${nf(m,2)} sg og kill-slamvekt ${nf(k,2)} sg. Hva er FCP?`,u:'bar',d:1,...pct(a),e:`${p} × ${nf(k,2)} / ${nf(m,2)} = ${nf(a)} bar`}},
+n8:r=>{const l=r(2000,3600,100),c=r(8.5,10,.5),w=r(100,250,50),o=r(16,20,.5),v=l*c+w*4,a=v/o;return{q:`Strengen har ${l} m borerør (${nf(c)} l/m) og ${w} m vektrør (4,0 l/m). Pumpen gir ${nf(o)} l per slag. Hvor mange slag er det fra overflaten til bit?`,u:'slag',d:0,...pct(a,.005),e:`(${l} × ${nf(c)} + ${w} × 4,0) / ${nf(o)} = ${nf(v,0)} / ${nf(o)} = ${nf(a,0)} slag`}},
+n9:r=>{const i=r(50,75,1),f=r(25,40,1),n=r(1000,1800,50),a=(i-f)*100/n;return{q:`ICP er ${i} bar, FCP ${f} bar, og det er ${n} slag til bit. Hvor mye skal DP-trykket falle per 100 slag?`,u:'bar',d:2,...pct(a,.03),e:`(${i} − ${f}) × 100 / ${n} = ${nf(a,2)} bar per 100 slag`}},
+n10:r=>{const v=r(1.5,4,.5),c=r(20,26,.5),a=v*1000/c;return{q:`Pit gain er ${nf(v)} m³, og ringromskapasiteten er ${nf(c)} l/m. Hvor høy er influksen?`,u:'m',d:0,...pct(a),e:`${nf(v*1000,0)} l / ${nf(c)} l/m = ${nf(a,0)} m`}},
+n11:r=>{const m=r(1.2,1.6,.05),h=r(120,220,10),s=r(20,40,5),g=r(.02,.09,.01),c=Math.max(s+2,Math.round(s+(K*m-g)*h)),a=K*m-(c-s)/h;return{q:`Slamvekten er ${nf(m,2)} sg, SIDPP ${s} bar, SICP ${c} bar og influkshøyden ${h} m. Hva er influksgradienten?`,u:'bar/m',d:3,a,lo:a-.0015,hi:a+.0015,e:`0,0981 × ${nf(m,2)} − (${c} − ${s}) / ${h} = ${nf(a,3)} bar/m`}},
+n12:r=>{const m=r(1.2,1.5,.05),k=+(m+r(.05,.15,.01)).toFixed(2),a=4200*(k-m)/(4.2-k);return{q:`Slammet skal vektes fra ${nf(m,2)} til ${nf(k,2)} sg med barytt (4,2 sg). Hvor mange kg trengs per m³ slam?`,u:'kg',d:0,...pct(a,.015),e:`4200 × (${nf(k,2)} − ${nf(m,2)}) / (4,2 − ${nf(k,2)}) = ${nf(a,0)} kg`}},
+};
+const FORMULAS = [['Hydrostatisk trykk','P = 0,0981 × ρ × TVD'],['Ekvivalent slamvekt','EMW = P / (0,0981 × TVD)'],['Formasjonstrykk','Pf = SIDPP + 0,0981 × ρ × TVD'],['Kill-slamvekt','KMW = ρ + SIDPP / (0,0981 × TVD)'],['Maks slamvekt fra LOT','ρmaks = ρtest + PLOT / (0,0981 × TVD sko)'],['MAASP','(ρmaks − ρslam) × 0,0981 × TVD sko'],['ICP','SCR-trykk + SIDPP'],['FCP','SCR-trykk × KMW / ρ'],['Trykkfall per 100 slag','(ICP − FCP) × 100 / slag til bit'],['Slag','volum / pumpeytelse per slag'],['Influkshøyde','H = pit gain / ringromskapasitet'],['Influksgradient','Gi = 0,0981 × ρ − (SICP − SIDPP) / H'],['Barytt per m³','4200 × (KMW − ρ) / (4,2 − KMW)'],['Boyles lov','P1 × V1 = P2 × V2']];
+// Supervisor/subsea. Én linje per flervalg: id|spørsmål|riktig svar|feil|feil|feil|forklaring. Første bokstav i id-en er temaet. Behold id-ene.
+Object.assign(TOPICS,{u:'Subsea BOP og stigerør',c:'Choke line-friksjon',h:'Riser-gass, hydrater og grunn gass',b:'Barrierer og ledelse'});
+const DROP=['m2','o1','o3','o4']; // gjaldt overflate-BOP, erstattet av m2s, o1s, o3s og o4s
+for(const L of [MC,ORD]) for(let i=L.length;i--;) if(DROP.includes(L[i][0])) L.splice(i,1);
+(`g11|Hvorfor blir trykkvinduet ofte smalere på dypt vann?|Sjøvann erstatter tyngre bergart i overlagringen|Poretrykket er alltid høyere under dypt vann|Slammet blir lettere når det kjøles ned|Riseren øker bruddtrykket ved skoen|Sjøvann veier mindre enn sediment. Det gir lavere overlagringstrykk og dermed lavere bruddgradient.
+g12|Hva er riktig dybdereferanse for hydrostatisk trykk med riser og full slamsøyle?|TVD fra flowline/boredekk|TVD fra havbunnen|TVD fra havoverflaten|MD fra BOP|Slamsøylen går helt opp til flowline, så hele den vertikale høyden teller med.
+g13|Hvorfor er normalt poretrykk regnet som EMW fra boredekk litt lavere enn sjøvannsvekten?|Luftgapet gir ingen vannsøyle|Sjøvann er tyngst ved overflaten|Riseren tar opp noe av trykket|Slammet i riseren er kaldt|Vannsøylen starter ved havoverflaten, men trykket fordeles på dybden fra boredekk.
+g14|Hva skjer med BHP hvis riseren kobles fra uten andre tiltak?|Det faller, fordi slam i riser byttes med sjøvann|Det øker, fordi havet er tyngre enn slammet|Det er uendret, fordi BOP står på havbunnen|Det faller til null|Slamsøylen fra havbunnen til boredekk forsvinner. Bare sjøvannstrykket står igjen over brønnen.
+g15|Slammet i riseren kjøles kraftig ned. Hva er den vanligste virkningen?|Viskositet og gelstyrke øker|Viskositet og gelstyrke faller|Densiteten faller|Poretrykket øker|Kaldt slam gir høyere friksjon og høyere trykk når sirkulasjonen brytes i gang.
+g16|Hva er surge-trykk?|Trykkøkning når røret kjøres inn|Trykkfall når røret trekkes ut|Trykket ved leak-off|Trykkøkning fra kaks i ringrommet|Surge kan gi tap. Swab er det motsatte og kan gi influks.
+g17|Hva øker ECD mest når alt annet er likt?|Mindre klaring mellom streng og hull|Større hulldiameter|Lavere viskositet|Lavere pumperate|Trangt ringrom gir høyere friksjonstap.
+g18|Hvilken virkning har mye borekaks i ringrommet på BHP?|BHP øker|BHP faller|BHP er uendret|BHP svinger bare med ROP|Kaks øker den effektive densiteten i ringrommet.
+g19|Et U-rør er i balanse med lik væske i streng og ringrom. Tungt slam pumpes i strengen. Hva skjer når pumpen stoppes?|Slam strømmer fra strengen til ringrommet|Slam strømmer fra ringrommet til strengen|Ingenting, siden pumpen står|BHP faller under poretrykket|Den tyngre søylen i strengen presser til trykkene er like i bunnen.
+g20|Hvorfor kan brønnen gi retur en stund etter pumpestopp uten kick?|Slam renner tilbake, og hullet kan ballonere|Poretrykket faller når pumpen stopper|Friksjonstrykket øker når pumpen stopper|Hydrostatikken dobles|Sammenlign med tidligere fingerprint. Avvik fra normalen behandles som kick.
+g21|Hva er den største faren med et depletert reservoar under en høytrykkssone i samme åpne hull?|Tap i én sone kan gi kick fra den andre|Bruddtrykket øker i begge soner|MAASP slutter å avhenge av slamvekten|ECD kan ikke beregnes|Produksjon senker også bruddtrykket i sonen. Vinduet kan bli borte.
+g22|Hvorfor er poretrykkgradienten ofte høy i toppen av et tykt gassreservoar?|Gassen er lett og bærer trykket fra bunnen oppover|Gassen er tyngre enn formasjonsvannet|Bergarten er sterkere i toppen|Temperaturen er lavest i bunnen|Trykket faller lite gjennom gassøylen, mens vannsøylen utenfor faller mer.
+g23|Hva er overbalanse?|Brønntrykk minus poretrykk|Bruddtrykk minus brønntrykk|SICP minus SIDPP|ICP minus FCP|Positiv overbalanse hindrer innstrømning. For stor overbalanse gir tap.
+g24|Når er BHP lavest under en normal forbindelse (connection)?|Når pumpene er av og strengen løftes|Når pumpene går på full rate|Når strengen senkes med pumper på|Når kaksandelen er størst|ECD er borte, og løft av strengen gir swab.
+g25|Oljebasert slam komprimeres og utvider seg med trykk og temperatur. Hva betyr det for beregningene?|Slamvekten nede i brønnen kan avvike fra overflaten|Hydrostatisk trykk er uavhengig av slamvekten|Formasjonstrykket må måles i MD|Kill-slamvekten kan rundes ned|Bruk ekvivalent statisk densitet (ESD) fra PWD eller modell der marginene er små.
+g26|Hva måler en PWD-sensor direkte?|Ringromstrykk nær bit|Poretrykk foran bit|Trykk ved casingskoen|Friksjon i choke line|PWD gir ringromstrykk som kan regnes om til ECD og ESD. Den måler ikke poretrykket.
+g27|Hvilken påstand om formasjonsvæsken er riktig ved lik høyde og lik SIDPP?|Gass gir høyere SICP enn saltvann|Saltvann gir høyere SICP enn gass|Olje gir alltid SICP lik SIDPP|Væsketypen påvirker bare SIDPP|Jo lettere influks, desto større tap av hydrostatikk i ringrommet.
+g28|Permeabiliteten er svært lav i en sone med underbalanse. Hva er typisk?|Trykkene bygger seg sakte opp etter innestenging|SIDPP blir null uansett ventetid|Pit gain kommer momentant|Influks er umulig|Lav permeabilitet gir liten rate, men formasjonstrykket er like høyt. Gi trykkene tid til å stabilisere seg.
+g29|Hva avgjør raten på en influks?|Underbalanse, permeabilitet og eksponert lengde|Bare hulldiameter og slamvekt|Bare dybden på skoen|Pumpetrykk og antall dyser|Alle tre øker raten. Lengre eksponert sone gir raskere pit gain.
+g30|Slammet i en brønn med full riser byttes til lettere slam, men bare i riseren. Hva skjer?|BHP faller|BHP er uendret|BHP øker|Bare trykket ved flowline endres|Riserslammet er en del av hydrostatikken så lenge BOP er åpen.
+s9|Hvordan påvirker choke line-friksjonen den dynamiske grensen for choketrykk på subsea?|Grensen senkes med CLF|Grensen økes med CLF|Grensen er uendret|Grensen blir lik CLF|Skoen kjenner choketrykk pluss CLF. Dynamisk MAASP = statisk MAASP − CLF, hvis CLF ikke er tatt med ellers.
+s10|LOT tas med slam i ringrommet og BOP stengt på en flyterigg. Hva må du kjenne for å beregne trykket ved skoen?|Slamvekt, TVD sko og overflatetrykk|Bare vanndyp og overflatetrykk|Pumperate og choke line-diameter|MD sko og hullvolum|Ptest ved sko = overflatetrykk + 0,0981 × ρ × TVD sko. Testlinjen må være full av samme slam.
+s11|Choke line er full av sjøvann når LOT leses av der. Hva skjer hvis du regner som om den er full av slam?|Beregnet styrke ved sko blir for høy|Beregnet styrke ved sko blir for lav|Resultatet blir riktig|Testen viser poretrykket|Lettere væske i linjen gir høyere avlesning på overflaten. Feil hydrostatikk gir for høy EMW.
+s12|Hvorfor pumpes LOT med lav og jevn rate?|For å begrense friksjon og se avviket tydelig|For å varme opp slammet|For å hindre at BOP åpner|For å øke bruddtrykket|Høy rate gir friksjon og et uklart leak-off-punkt.
+s13|Trykket faller hurtig etter at pumpen stoppes i en FIT, langt under forventet leak-off. Hva er en sannsynlig årsak?|Dårlig sement rundt skoen|For høy bruddstyrke|For tungt slam i strengen|For liten pumperate|Se også etter overflatelekkasje. Resultatet kan bety at skoen må sementeres på nytt (squeeze).
+s14|Hva skjer med kick-toleransen når du borer dypere med samme sko og slamvekt?|Den blir normalt mindre|Den blir normalt større|Den er konstant til neste casing|Den avhenger bare av BOP|Dypere brønn gir større mulig poretrykk og mer gassekspansjon før skoen.
+s15|Kick-toleransen er mindre enn minste volum mannskapet sikkert kan oppdage. Hva bør Supervisor gjøre?|Stoppe og få en ny vurdering før boring videre|Bore videre med høyere ROP|Øke pit-alarmen|Senke slamvekten og bore videre|Da kan ikke et realistisk kick sirkuleres ut trygt. Sett casing eller endre planen via godkjent avvik.
+s16|Hva kan sette en lavere overflategrense enn skoen?|Casing burst eller utstyrets trykkrating|Pumpens volumetriske effekt|Vekten på borestrengen|Størrelsen på trip tank|Bruk alltid den laveste av grensene ved sko, casing, wellhead, BOP og choke manifold.
+s17|Hvor gjør du målingen av statisk MAASP på en subsea-brønn?|På choke- eller kill line-trykket ved stengt BOP|På DP-trykket med pumpen på|På trykket i booster line|På standrøret under boring|Med stengt BOP leses ringrommet gjennom linjene opp til riggen.
+s18|Slamvekten økes med 0,05 sg etter en LOT. Hva må oppdateres?|MAASP og kick-toleranse|Bare pit-alarmen|LOT-resultatet i EMW|Casingens burst-rating|Bruddstyrken i EMW er den samme, men marginen fra slamvekten er mindre.
+s19|SICP er allerede nær MAASP rett etter innestenging. Hva er den største risikoen?|Underjordisk utblåsning ved svak sko|At SIDPP blir for høyt til å lese|At kill-slammet blir for tungt|At floaten åpner|Brudd ved sko kan gi strømning mellom soner, eller helt til havbunnen ved grunn sko.
+s20|Hvilket tegn tyder på en underjordisk utblåsning etter innestenging?|SICP svinger eller faller uventet|SIDPP og SICP er helt like stabile|Pit-volumet øker jevnt|ROP faller|Trykkene følger ikke hverandre lenger når formasjonen tar væske.
+s21|Hvorfor er brudd ved en grunn casingsko ekstra farlig på havbunnen?|Strømning kan bryte ut rundt wellhead|BOP kan ikke stenges|Slammet fryser i riseren|Riseren kollapser alltid|Kratring på havbunnen kan true wellhead, BOP og riggen.
+s22|En FIT er tatt til 1,55 sg. Boreplanen krever 1,60 sg for seksjonen. Hva er riktig?|Avklar avviket før seksjonen bores|Bor videre og bruk 1,60 sg|Bruk gjennomsnittet av verdiene|Ta 1,60 sg fordi FIT alltid er lav|Det er ikke bevist at skoen tåler planen. Avviket må behandles formelt.
+s23|Hva brukes lukketrykket fra en utvidet LOT (XLOT) til?|Å vurdere minste horisontale spenning|Å måle poretrykket direkte|Å teste BOP-pakninger|Å finne pumpens effektivitet|En utvidet LOT (XLOT) går forbi leak-off og ser på lukketrykket.
+s24|Når er trykket ved skoen under kill ikke lenger det viktigste begrensende punktet?|Når influksen er sirkulert forbi skoen|Når pumpen har nådd kill rate|Når kill-slam har fylt strengen|Når DP-trykket er ICP|Høyt choketrykk senere er normalt når gass er over skoen. Da styrer utstyrsgrensene.
+s25|Choketrykket går over MAASP mens gassen er i casing over skoen. Hva er riktig?|Hold BHP etter plan og følg utstyrsgrensene|Åpne choken til trykket er under MAASP|Stopp pumpen og åpne BOP|Bullhead straks|Å åpne choken nå kan gi ny influks. MAASP ved sko forutsatte full slamsøyle over skoen.
+s26|LOT-kurven bøyer av tidligere enn ventet fordi det er luft i systemet. Hva ser du vanligvis?|En krum start før den rette linjen|En brå trykkøkning til slutt|At trykket er null hele testen|At kurven er helt rett fra start|Luft komprimeres først. Fyll og sirkuler systemet før testen.
+s27|To LOT-verdier er oppgitt i bar overflatetrykk, tatt med ulik slamvekt. Hvordan sammenligner du dem?|Regn begge om til EMW ved skoen|Sammenlign bar direkte|Bruk den høyeste|Bruk gjennomsnittet|Overflatetrykket alene sier ikke noe uten slamvekt og dybde.
+s28|Hvorfor bør maks slamvekt fra LOT rundes ned?|Det gir en konservativ grense|Det gir større MAASP|Det kompenserer for CLF|Det gjør kill-slammet lettere|Rund styrke ned og kill-slamvekt opp. Begge deler gir sikkerhet.
+k12|Hvorfor er flowcheck vanskeligere å tolke på en flyterigg?|Hiv og slip joint gir varierende retur|BOP står for nær boredekket|Pumpene kan ikke stoppes|Slammet i riseren er i ro|Se på trenden over flere bølgeperioder, helst på trip tank.
+k13|Riggen ruller, og pit-nivået svinger. Hva gir best volumkontroll?|Flere sensorer per tank og trendovervåking|Å slå av alarmen til sjøen roer seg|Én sensor i hjørnet av tanken|Å måle for hånd én gang per skift|Gjennomsnitt av flere målepunkter demper virkningen av bevegelse.
+k14|Booster-pumpen går mens du følger returflow. Hva må du huske?|Booster-raten er en del av returen|Booster-raten påvirker bare DP-trykket|Booster-raten øker poretrykket|Booster-raten skal trekkes fra slamvekten|Stopp booster ved flowcheck, og ta den med i flow inn mot flow ut.
+k15|Hvorfor kan et gasskick i oljebasert slam være vanskelig å oppdage?|Gassen løses i slammet og gir liten pit gain|Gassen gjør slammet tyngre|Gassen stiger raskere enn i vann|Gassen senker poretrykket|Når slammet nærmer seg overflaten, kommer gassen brått ut av løsning.
+k16|Pit gain er 1 m³ og brønnen stenges inn. Gassen er løst i oljebasert slam. Hva ventes med migrasjonen?|Liten eller ingen migrasjon|Raskere migrasjon enn i vannbasert slam|Migrasjon bare nedover|Migrasjon bare i strengen|Løst gass stiger ikke som fri gass. Fri gass som ikke er løst, kan fortsatt migrere.
+k17|Hvilket tall er best å sammenligne mot når du kjører rør inn i hullet?|Beregnet fortrengning for røret|Volumet fra forrige forbindelse|Pumpens SCR|Volumet av choke line|Mer retur enn fortrengningen kan bety influks. Mindre kan bety tap.
+k18|Du trekker vått rør og bruker ikke mud bucket-retur i regnskapet. Hva er faren?|Du kan feiltolke hvor mye hullet tar|Røret blir for tungt|ECD øker|BOP kan ikke stenges|Ved vått rør må både stål og innhold regnes med, og det må stemme med trip sheet.
+k19|En slug pumpes før tripping ut. Hva er hensikten?|Å trekke tørt rør|Å øke bruddtrykket|Å drepe et kick|Å senke ECD under boring|Tyngre slam i toppen av strengen senker nivået. Returen fra sluggen må inn i regnskapet.
+k20|Når på trippen er flowcheck normalt obligatorisk?|Før trekking, ved sko og før BHA i BOP|Bare når bit er på boredekk|Bare når pit-alarmen går|Bare etter hver tiende stand|Punktene følger av prosedyren. Ved tvil tas flowcheck uansett.
+k21|Hvorfor er flowcheck før BHA trekkes gjennom BOP ekstra viktig på subsea?|Vektrør kan ofte ikke kuttes eller tettes av ram|BHA øker hydrostatikken|Riseren kan ikke fylles med BHA i BOP|DP-trykket kan ikke leses|Med ukuttbart utstyr i BOP er mulighetene for å sikre brønnen færre.
+k22|Gassnivået øker ved hver forbindelse, men faller mellom dem. Hva tyder det på?|Brønnen er nær balanse når pumpene er av|Slammet er for tungt|Choken lekker|Pumpen er i ferd med å svikte|ECD holder igjen under boring. Vurder økt slamvekt.
+k23|Hva er trip gas?|Gass som kommer opp med slammet fra bunn etter en tripp|Gass som måles under selve trekkingen|Gass i brennstoffet til pumpene|Gass som injiseres for å lette slammet|Høy trip gas kan bety swabbing eller liten overbalanse.
+k24|Returflow faller, og nivået i riseren synker. Hva gjør du først?|Fyller hullet og stabiliserer nivået|Øker pumperaten for å bore raskere|Åpner choken|Kobler fra riseren|Tap senker hydrostatikken. Fyll med slam eller lettere væske og før regnskap over volum og tetthet.
+k25|Pit gain oppstår rett etter at mudloggeren melder om overføring av slam. Hva er riktig?|Kontroller, men flowcheck hvis det ikke er bekreftet|Anta at alt skyldes overføringen|Nullstill alarmen og fortsett|Vent til neste forbindelse|Overføringer skal varsles på forhånd. Uforklart gain behandles som kick.
+k26|Hvilken endring i d-eksponenten kan tyde på overtrykk?|Den faller mot dybden i skifer|Den øker jevnt med dybden|Den er konstant i sand|Den blir lik slamvekten|I normalt kompaktert skifer øker den. Brudd i trenden kan bety underkompaksjon.
+k27|Hva er et typisk tegn på økt poretrykk i kaksen?|Store, splintete biter|Fint, avrundet pulver|Mindre mengde enn normalt|Lysere farge|Underbalanse kan få skiferen til å sprekke av inn i hullet (cavings).
+k28|Du borer inn i en sone, og returflow øker 5 %. Pit-nivået er foreløpig uendret. Hva gjør du?|Handler nå, fordi flow reagerer før pit|Venter til pit bekrefter|Øker pumperaten|Kalibrerer flowmåleren først|Returflow er normalt den tidligste indikatoren.
+k29|Hvordan påvirker lang riser tiden til kicket merkes, hvis influksen allerede er over BOP?|Brønnen kan ikke lenger stenges inn mot den gassen|Gassen vil alltid holde seg i ro|Gassen vil gå ned igjen|Pit gain blir null|Gass over BOP må håndteres med diverter. Tidlig deteksjon er derfor avgjørende.
+k30|Hva gjør «fingerprinting» av forbindelser?|Gir et normalmønster å sammenligne tilbakestrømning mot|Måler styrken i borerørsgjengene|Identifiserer hvem som betjener choken|Beregner kill-slamvekt|Avvik i volum eller tid kan skille et kick fra normal tilbakestrømning.
+k31|Hvilken situasjon gir størst fare for å overse et kick?|Slamoverføring, rengjøring og boring samtidig|Boring med isolert aktivt system|Tripping med trip tank i sirkulasjon|Flowcheck på trip tank|Samtidige aktiviteter skjuler volumendringer. Supervisor bør stanse eller skille dem.
+k32|Under sementering av casing ser du økende retur etter at sementen er på plass. Hva er riktig?|Behandle det som mulig strømning og overvåk/steng inn|Anta at det er varmeutvidelse|Fjern BOP for å se|Start boring av sementen|Strømning etter sementering har gitt alvorlige utblåsninger. Bekreft barrierene først.
+k33|Hvilken handling forverrer situasjonen mest når du mistenker swabbet influks?|Å fortsette å trekke|Å gå tilbake til bunn|Å ta flowcheck|Å fylle hullet|Influksen stiger og ekspanderer, og du mister muligheten til å sirkulere under den.
+i12|Hvilken ventil åpnes for å lese ringromstrykk etter innestenging på en subsea-BOP?|Failsafe-ventilene på choke line|Ventilen på booster line|Diverterens overbordventil|Fill-up-ventilen på riseren|Failsafe-ventilene sitter på BOP og styres fra panelet.
+i13|Hvor står choken når brønnen har subsea-BOP?|På riggen|På LMRP|På wellhead|På bunnen av riseren|Derfor må all retur gå opp den lange choke line før den når choken.
+i14|Hvorfor brukes annular ofte først ved innestenging på en flyterigg?|Den tåler at strengens posisjon er usikker|Den kan kutte borerøret|Den har høyest trykkrating|Den låses mekanisk|Annular tetter rundt ulike profiler. Deretter kan strengen spaces ut og henges av i ram.
+i15|Hva er hang-off?|Tool joint hviler på stengt ram|Strengen henger i slips på boredekk|Riseren henger i tensionere|Casing henger i wellhead|Det hindrer slitasje fra hiv og gjør strengen klar for eventuell kutting.
+i16|Hvorfor er hang-off nyttig ved lang innestenging på flyterigg?|Strengen beveger seg ikke i BOP med hivet|SICP blir lavere|Gassen slutter å migrere|Kill-slam trengs ikke|Bevegelse gjennom stengt element sliter på pakningene.
+i17|Hva må du vite for å sikre riktig space-out på subsea?|Vanndyp, tidevann, hiv og tool joint-posisjon|Bare antall stands i hullet|Bare dybden på skoen|Pumperate og CLF|Tool joint må ikke stå i ram eller shear ram når de stenges.
+i18|Hvorfor skal du unngå tool joint i shear ram?|Rammene kan ofte ikke kutte den|Den gjør at annular lekker|Den øker SICP|Den stenger choke line|Kjenn kuttekapasiteten for alt som går gjennom BOP.
+i19|Choke line er full av lettere væske enn slammet ved innestenging. Hvordan blir avlest SICP?|Høyere enn med slam i linjen|Lavere enn med slam i linjen|Den samme|Null|Mindre hydrostatikk i linjen gir høyere trykk på overflaten. Korriger før tolkning.
+i20|SIDPP er 0 og SICP er 20 bar etter innestenging uten float. Hva er mest sannsynlig?|Influksen er i ringrommet, og slammet er tungt nok|Slammet er for lett|DP-trykket må være feil uansett|Brønnen er i underbalanse på bunn|Typisk ved swabbet kick. Sirkuler ut med opprinnelig slam og vurder tripmargin.
+i21|SIDPP er høyere enn SICP. Hva kan være forklaringen?|Influks i strengen eller kaks i ringrommet|Gass i ringrommet alene|For tungt slam i strengen|At CLF er for høy|Tyngre ringrom eller lettere innhold i strengen snur forholdet. Sjekk også manometer og plugging.
+i22|Hvor ofte bør trykkene loggføres rett etter innestenging?|Hvert minutt til de er stabile|Hver time|Bare ved pumpestart|Én gang per skift|Kurven viser når oppbyggingen er ferdig og når eventuell migrasjon starter.
+i23|Hvorfor er det farlig å bruke for høy SIDPP på grunn av innestengt trykk?|Kill-slammet blir for tungt og kan gi tap|Kill-slammet blir for lett|Pumpen kan ikke starte|Floaten kan ikke åpne|Sjekk ved å bleede små volumer og se om trykket kommer tilbake.
+i24|Når bleeding viser at SIDPP kommer tilbake til samme verdi hver gang, hva betyr det?|SIDPP er reelt formasjonstrykk over hydrostatikk|Det er innestengt trykk|Floaten er stengt|Manometeret er defekt|Stopp bleedingen. Hver runde slipper inn mer influks.
+i25|Hvor bør innestengt trykk normalt bleedes fra?|Ringromssiden via choken|DP-siden via standrøret|Riseren via diverter|Booster line|Da holdes strengen full av kjent slam og SIDPP er fortsatt gyldig.
+i26|Borestrengen er ute av hullet og brønnen flower. Hva stenger du?|Blind/shear ram|Pipe ram|Annular rundt åpent hull som førstevalg|Diverter|Uten rør i BOP må du bruke et element som tetter åpent hull.
+i27|Hvorfor er FOSV førstevalg foran inside-BOP ved flow gjennom strengen?|Den har full åpning og kan settes på mot flow|Den er lettere å sirkulere bakover gjennom|Den stenger automatisk|Den tåler bare lavt trykk|Inside-BOP er en tilbakeslagsventil og er vanskelig å stikke på mot sterk flow.
+i28|Hva må være klart på boredekk under tripping?|FOSV i åpen stilling med riktig overgang og nøkkel|FOSV i stengt stilling uten overgang|Bare en inside-BOP på lager|Reservebit|Overgangen må passe røret som er i rotary, også ved BHA og casing.
+i29|Brønnen flower med vektrør gjennom BOP. Hva er en vesentlig utfordring?|Shear ram kan vanligvis ikke kutte vektrør|Annular kan ikke stenge rundt noe rør|Choke line kan ikke åpnes|SIDPP er alltid null|Steng annular, og ha en klar plan for å slippe strengen eller få borerør inn i BOP.
+i30|Hva gjør du med booster-pumpen ved innestenging?|Stopper den|Øker raten|Lar den gå uendret|Kobler den til choken|Den må stoppes for at flowchecken og returmålingen skal være riktig.
+i31|Hva bør overvåkes i riseren etter at BOP er stengt?|Om riseren flower eller taper væske|Bare temperaturen i toppen|Bare slamvekten i pit|Ingenting, siden BOP er stengt|Flow kan bety lekkasje i BOP eller gass som allerede er over den.
+i32|Annular lekker etter innestenging. Hva er en fornuftig første handling?|Øke lukketrykket innen grensen eller stenge et annet element|Åpne annular og stenge den på nytt|Koble fra LMRP straks|Starte pumpene med full rate|Subsea-BOP har flere elementer. Bruk redundansen, og hold brønnen stengt.
+i33|Hvorfor kan annularens lukketrykk senkes under stripping?|For å redusere slitasje når tool joint passerer|For å øke BHP|For å stoppe migrasjon|For å kutte røret|Trykket må fortsatt være høyt nok til å tette. En liten lekkasje kan smøre elementet.
+i34|Tidspunktet for innestenging er notert feil med 30 minutter. Hva kan bli feil?|Vurderingen av trykkoppbygging og migrasjon|Vanndypet|Pumpens deplasement|Casingens kapasitet|Klokkeslett knytter trykk, volum og tiltak sammen, også for ettertidens granskning.
+i35|Hvem skal ha fullmakt til å stenge inn brønnen når et kick oppdages?|Borer, uten å vente på godkjenning|Bare plattformsjef|Bare operatørens kontor på land|Bare Supervisor etter møte|Forsinkelse gir større influks. Supervisor må gjøre fullmakten tydelig.
+m2s|Kill line står åpen mot brønnen og er statisk. Hva holder du konstant mens pumpen kjøres opp på subsea?|Kill line-trykket|Choketrykket på SICP|DP-trykket på ICP|Chokeåpningen|Kill line har ingen friksjon, så den viser trykket ved BOP. Holder du choketrykket på SICP, øker BHP med CLF.
+m18|Hvor mye skal choketrykket ligge på når pumpen er på kill rate, i starten av en subsea-kill?|SICP − CLF|SICP + CLF|SICP|CLF alene|CLF virker allerede som mottrykk på brønnen. Choken åpnes tilsvarende mer.
+m19|Subsea: BHP er holdt riktig under oppkjøring. Hva skal DP-trykket vise?|SCR-trykk via riser + SIDPP|SCR-trykk via riser + SIDPP + CLF|SCR-trykk via riser − CLF|SICP + CLF|ICP er den samme som ellers, fordi CLF er kompensert med choken.
+m20|Pumpen stoppes midt i en subsea-kill. Hvordan holder du BHP konstant?|Lar choketrykket øke med CLF når raten går ned|Lar choketrykket falle med CLF når raten går ned|Holder choketrykket konstant|Åpner choken helt|Når strømmen stopper, forsvinner CLF. Choketrykket må overta. Hold statisk kill line konstant.
+m21|Gass begynner å gå inn i en lang choke line. Hva må chokeoperatøren gjøre?|Stenge choken gradvis inn for å øke trykket|Åpne choken for å slippe gassen fort ut|Stoppe pumpen og åpne BOP|La choken stå urørt|Hydrostatikken i linjen faller raskt når gass erstatter slam. Choketrykket må opp tilsvarende.
+m22|Slam følger etter gassen inn i choke line. Hva må gjøres?|Åpne choken for å redusere trykket|Stenge choken for å øke trykket|Øke pumperaten|Bullheade|Hydrostatikken i linjen kommer tilbake. For høyt trykk kan gi brudd i formasjonen.
+m23|Hvorfor skjer trykkendringene i choke line så raskt?|Linjen har liten kapasitet per meter|Linjen er kortere enn riseren|Linjen er alltid full av gass|Pumpen går fortere der|Et lite gassvolum fyller en stor høyde. Senk pumperaten før gassen når BOP.
+m24|Hvorfor velges ofte lav kill rate på dypt vann?|For å redusere CLF og få mer tid på choken|For å øke CLF|For å øke ECD|For å slippe kill-slam|Lav rate gir også bedre kapasitet i mud gas separator.
+m25|Hva må gjøres før BOP åpnes etter en vellykket subsea-kill?|Bytte til kill-slam i riser og choke/kill line|Koble fra LMRP|Senke slamvekten i brønnen|Tømme riseren|Åpner du mot gammelt, lettere slam i riseren, faller BHP og brønnen kan sparke igjen.
+m26|Hvorfor kan det være gass igjen i BOP etter killen?|Gass samles mellom stengt element og choke line-uttaket|Gassen løses i stålet|Kill-slam lager ny gass|Riseren suger gass fra brønnen|Dette kalles BOP-gass eller trapped gas. Den må fjernes kontrollert før BOP åpnes.
+m27|Hva er faren hvis innestengt BOP-gass slippes rett i riseren?|Den ekspanderer og kan kaste slam ut av riseren|Den synker til bunnen|Den øker BHP|Den gjør slammet tyngre|Små volum ved høyt trykk blir store nær overflaten.
+m28|Når velger du Driller’s Method foran Wait and Weight?|Når vekting tar tid og gass migrerer|Når skoen er svakest mulig og strengvolumet lite|Når kill-slam alt er klart|Når du vil unngå to sirkulasjoner|Du får influksen ut med en gang og reduserer tiden med migrasjon.
+m29|Pumperaten endres fra 30 til 25 spm midt i killen. Hva må du gjøre?|Holde ringromstrykket riktig under endringen og lese nytt DP-trykk|Fortsette med samme DP-trykk|Beregne ny kill-slamvekt|Øke choketrykket til MAASP|DP-friksjonen endres med raten. På subsea endres også CLF.
+m30|DP-trykket stiger brått mens choketrykket er uendret. Hva er mest sannsynlig?|Delvis plugget dyse|Washout i strengen|Choken er vasket ut|Influksen har nådd overflaten|Ikke åpne choken for å få ned DP-trykket. Det senker BHP. Etabler nytt DP-trykk.
+m31|DP-trykket faller gradvis mens choketrykket er uendret på samme rate. Hva mistenker du?|Washout i strengen eller pumpesvikt|Plugget dyse|Plugget choke|Gass ved skoen|Ikke steng choken for å løfte DP-trykket uten å ha funnet årsaken.
+m32|Både DP-trykk og choketrykk stiger brått. Hva er sannsynlig?|Choken plugges|Strengen har washout|Dysen plugges|Skoen har sprukket|Stopp pumpen, bytt til en annen choke og bleed ned overtrykket.
+m33|Både DP-trykk og choketrykk faller, og choken må stenges stadig mer. Hva skjer trolig?|Choken er vasket ut|Dysen er plugget|Kill-slammet er for tungt|Floaten er stengt|Bytt til reservechoke. Tap av retur kan gi samme trykkfall, så sjekk pit-nivået.
+m34|Pit-nivået faller under killen, og trykkene blir ustabile. Hva mistenker du?|Tap til formasjonen|Mer influks|Plugget choke|For lav CLF|Vurder lavere pumperate og mindre sikkerhetsmargin, og ha LCM klart.
+m35|Hva er normalt med pit-volumet når gass sirkuleres opp med konstant BHP?|Det øker til gassen når overflaten|Det er konstant hele veien|Det faller til gassen er ute|Det øker bare i strengen|Gassen må få ekspandere. En pit gain som ikke øker, kan bety for høyt mottrykk.
+m36|Hva er formålet med mud gas separator?|Å skille fri gass fra slammet ved lavt trykk|Å øke trykket før choken|Å lagre gass til senere|Å veie slammet|Den tåler lite trykk. Væskelåsen setter grensen for gassraten.
+m37|Hva skjer hvis væskelåsen i mud gas separator blåses ut?|Gass kan komme inn i shaker-området|BHP øker|Choken stenger automatisk|Kill-slammet blir tyngre|Reduser pumperaten, eller steng inn og vurder alternativ linje. Overvåk trykket i separatoren.
+m38|Hvorfor kan metanol eller glykol injiseres oppstrøms choken?|For å hindre hydrater|For å øke slamvekten|For å senke CLF|For å tette lekkasjer|Trykkfall over choken gir avkjøling. Med vann og gass kan hydrater plugge linjen.
+m39|Du kan ikke sirkulere, men kan lese SIDPP. Hvordan kan BHP styres når gass migrerer?|Bleed på choken og hold SIDPP nær konstant|Hold SICP konstant uansett|Steng DP-ventilen og vent|Øk trykket til MAASP|Med åpen forbindelse gjennom strengen gir DP-trykket direkte kontroll over BHP.
+m40|Hvorfor kan du ikke bare holde casingtrykket konstant mens gass migrerer i volumetrisk metode?|BHP faller når slam bleedes ut|BHP øker når slam bleedes ut|SIDPP blir ugyldig med float|Gassen slutter å stige|Hvert bleed-volum svarer til tapt hydrostatikk. Derfor må casingtrykket øke i trinn.
+m41|Hva er riktig væske å bleede i volumetrisk metode før gassen er ved choken?|Slam, målt nøyaktig|Gass, så raskt som mulig|Ingen væske|Bare baseolje|Volumet omregnes til hydrostatisk trykk. Unøyaktig måling gir feil BHP.
+m42|Gassen har nådd toppen av brønnen, og du er ferdig med volumetrisk metode. Hva er neste steg?|Lubricate and bleed eller sirkulasjon|Åpne BOP|Bleed gassen til null med en gang|Senke slamvekten|Gassen må byttes med slam uten at BHP faller under formasjonstrykket.
+m43|Hva er en vesentlig risiko ved bullheading?|Brudd i svak sone i stedet for der influksen kom fra|For lavt trykk på bunn|At slammet blir for lett|At SIDPP øker for alltid|Vanligvis tar den svakeste formasjonen væsken, ofte nær skoen.
+m44|Bullheading vurderes ved H₂S. Hvorfor?|Det holder giftig gass borte fra riggen|Det er alltid raskere enn sirkulering|Det krever ingen trykkberegning|H₂S kan ikke sirkuleres|Beslutningen tas tidlig. Migrasjon og tap av injektivitet kan gjøre metoden umulig senere.
+m45|Hva er en sikker regel om sikkerhetsmargin i choketrykket under kill?|Legg den på bare hvis skoen tåler den|Legg alltid på minst 30 bar|Legg den til kill-slamvekten og choken|Bruk aldri margin|Marginer legges fort oppå hverandre. På smale vinduer må summen vurderes.`+`
+r5|SIDPP er 0 bar og SICP 15 bar uten float. Hva blir kill-slamvekten?|Opprinnelig slamvekt|Opprinnelig + 15 / (0,0981 × TVD)|Opprinnelig + 0,50 sg|Lavere enn opprinnelig|Kill-slamvekt beregnes av SIDPP. En eventuell tripmargin kommer i tillegg.
+r6|Hvilken dybde brukes for å beregne slag fra overflaten til bit?|MD|TVD|Vanndyp|TVD sko|Volum følger strengens lengde. Trykk følger TVD.
+r7|Pumperaten dobles. Omtrent hvor mye øker friksjonstrykket?|Fire ganger|To ganger|Åtte ganger|Halvannen gang|Trykket følger omtrent raten i andre potens. Eksponenten er i praksis ofte ca. 1,8.
+r8|Hvilket volum må med i en subsea-kill, men ikke på en overflate-BOP med kort linje?|Volumet i choke line|Volumet i borerøret|Volumet i åpent hull|Volumet i vektrørene|Retur går opp choke line, ikke i riseren, så lenge BOP er stengt.
+r9|Skal riservolumet med i slag fra bit til choke når BOP er stengt?|Nei, returen går i choke line|Ja, alltid hele riseren|Ja, men bare halvparten|Bare hvis CLF er null|Riseren beregnes separat, fordi den må byttes til kill-slam etter killen.
+r10|Kill-slammet er 10 % tyngre enn opprinnelig slam. Hva skjer omtrent med CLF?|Den øker ca. 10 %|Den faller ca. 10 %|Den er uendret|Den dobles|Friksjonen er tilnærmet proporsjonal med densiteten: CLF × KMW / ρ.
+r11|Choke og kill line har lik størrelse og brukes parallelt med samme totale rate. Omtrent hva blir friksjonen?|En firedel|Halvparten|Den samme|Det dobbelte|Halv rate i hver linje og kvadratisk friksjon gir (1/2)² = 1/4.
+r12|Hva er 1 bar i psi, omtrent?|14,5 psi|10 psi|0,052 psi|100 psi|1 bar = 14,504 psi. Nyttig når utstyr er merket i psi.
+r13|En BOP er merket 15 000 psi. Omtrent hvor mange bar er det?|1034 bar|690 bar|1500 bar|345 bar|15 000 / 14,504 = 1034 bar. 10 000 psi er 690 bar.
+r14|Hva er 12,0 ppg i sg, omtrent?|1,44 sg|1,20 sg|1,58 sg|1,34 sg|Del ppg på 8,345. 12,0 / 8,345 = 1,44.
+r15|Beregnet FCP er høyere enn ICP. Hva betyr det?|Det er nesten alltid en regnefeil|Det er normalt i alle brønner|Brønnen er død|CLF må legges til|FCP blir bare høyere enn ICP hvis SCR-trykket er større enn slammets hydrostatiske trykk. Kontroller tallene.
+r16|Du har rundet KMW opp fra 1,402 til 1,41 sg ved 3000 m. Hvor mye overbalanse gir avrundingen, omtrent?|2,4 bar|0,2 bar|24 bar|8 bar|0,008 × 0,0981 × 3000 = 2,4 bar.
+r17|Pumpens virkningsgrad er lavere enn antatt i kill sheet. Hva blir følgen?|Kill-slammet når bit senere enn planen sier|Kill-slammet når bit tidligere enn planen sier|FCP blir null|KMW blir for høy|Følger du trykkplanen blindt, senkes DP-trykket for tidlig, og BHP kan falle.
+r18|Brønnen er avviksboret. Hva er riktig om en lineær trykkplan ned til bit?|Den kan gi feil DP-trykk underveis|Den er alltid helt riktig|Den gjelder bare i ringrommet|Den gjør ICP ugyldig|Friksjon følger MD og hydrostatikk TVD. Bruk kill sheet for avviksbrønn.
+u1|Hva er LMRP?|Øvre del av BOP-stakken som kan kobles fra|Nedre del som står på wellhead|Pakningen i slip joint|Pumpen for BOP-væske|Lower Marine Riser Package har normalt annular, kontrollpoder og fleksledd.
+u2|Hva sitter normalt igjen på brønnen etter en nødfrakobling?|Nedre BOP-stakk med ram|LMRP med poder|Hele riseren|Bare wellhead uten BOP|Shear ram holder brønnen stengt, mens LMRP og riser følger riggen.
+u3|Hvorfor har en subsea-BOP to kontrollpoder?|For redundans|For å doble trykket|Den ene er for lave trykk|Den ene styrer riggen|De kalles ofte gul og blå pod. Begge skal kunne utføre de kritiske funksjonene.
+u4|Hva er fordelen med MUX-styring på dypt vann?|Signalet går raskt i elektrisk/optisk kabel|Den trenger ingen hydraulikk|Den virker uten akkumulatorer|Den kan ikke svikte|Rent hydrauliske pilotsignaler blir trege i lange slanger. Lukkekraften er fortsatt hydraulisk.
+u5|Hva utløser en deadman-funksjon (AMF)?|Tap av både strøm/signal og hydraulikk fra riggen|En pit gain på 1 m³|At LMRP kobles fra planlagt|Tap av én pod|Den stenger shear ram automatisk når forbindelsen til riggen er helt borte.
+u6|Hva utløser autoshear?|Utilsiktet frakobling av LMRP|Høyt choketrykk|Lavt nivå i riseren|Tap av booster-pumpen|Funksjonen må være armert. Den stenger shear ram når LMRP løfter av stakken.
+u7|Hva er EDS?|En forhåndsprogrammert sekvens for nødfrakobling|Et system for å måle ECD|En test av diverteren|En sensor i riseren|Emergency Disconnect Sequence sikrer brønnen og løsner LMRP etter én kommando.
+u8|Hva er riktig om EDS på DP-rigg?|Den må rekke å fullføre før riggen når kritisk avdrift|Den kan startes etter at riseren har røket|Den gjelder bare ankrede rigger|Den må godkjennes fra land|Rød grense settes ut fra avdriftshastighet og tiden sekvensen tar.
+u9|DP-operatøren melder gul alarm. Hva er riktig på boredekk?|Stopp og gjør klar for frakobling|Fortsett til rød alarm|Koble fra uten å se på strengen|Senk slamvekten|Få egnet rør i shear ram, og følg den brønnspesifikke planen (WSOG).
+u10|Hva betyr rød alarm på en DP-rigg tilkoblet brønnen?|Start nødfrakobling|Ta flowcheck|Start volumetrisk metode|Øk tensjonen og bor videre|Riggen kan ikke holde posisjon innen sikre grenser.
+u11|Hva gjør slip joint?|Tar opp hiv mellom riser og rigg|Tetter ringrommet i brønnen|Kobler LMRP til BOP|Måler vinkelen på riseren|Teleskopleddet lar riggen bevege seg vertikalt mens riseren står i ro.
+u12|Hva gjør riser-tensionerne?|Bærer riseren og hindrer knekking|Holder boredekket stabilt|Presser BOP mot havbunnen|Stenger slip joint|Tapt strekk kan gi knekk. For høyt strekk belaster wellhead og kan gi kraftig rekyl ved frakobling.
+u13|Hvorfor overvåkes vinkelen i nedre fleksledd?|For å unngå slitasje og frakoblingsproblemer|For å beregne kill-slamvekt|For å måle poretrykket|For å stille booster-raten|Stor vinkel gir keyseating i riser og BOP, og kan hindre at LMRP løsner.
+u14|Hva brukes booster line til?|Å øke hastigheten i riseren for hullrensing|Å sirkulere ut kick under BOP|Å styre pipe ram|Å fylle akkumulatorene|Den går inn rett over BOP. Den er ikke en brønnkontrollinje.
+u15|Hva kan gi kollaps av riseren?|At slamnivået inne i den faller mye|At den er full av tungt slam|At choke line er stengt|At SICP er lav|Havet trykker utenfra. En fill-up-ventil kan slippe inn sjøvann.
+u16|Hva kan gi høyt innvendig overtrykk i nedre del av riseren?|Tungt slam på dypt vann|Sjøvann i riseren|Tom riser|Lavt nivå i trip tank|Differansen er slammets hydrostatikk minus sjøvannets utenfor.
+u17|Hva er en failsafe-ventil på choke line?|En ventil som stenger når åpnetrykket faller bort|En ventil som åpner når trykket faller bort|En manuell ventil på riggen|En tilbakeslagsventil i strengen|Fjær og ofte brønntrykk lukker den. Det sitter normalt to i serie på hvert uttak.
+u18|Hvorfor plasseres det flere choke- og kill-uttak i en subsea-stakk?|For å kunne sirkulere ved ulike stengte elementer|For å kunne bore raskere|For å senke vekten på stakken|For å slippe trykktest|Kjenn hvilket uttak som ligger under hvert element før et kick skjer.
+u19|Hvorfor bør et uttak ikke ligge under nederste ram som skal brukes til å sikre brønnen?|Lekkasje der kan ikke isoleres av rammen|Det gir for lav CLF|Det gjør kutting umulig|Det øker MAASP|Nederste ram er ofte «master» og brukes når noe over den svikter.
+u20|Hva er en test ram?|En ram snudd for å holde trykk ovenfra|En ram som bare brukes på verkstedet|En ram som kutter casing|En reserve for annular|Den lar deg teste BOP mot trykk ovenfra uten testplugg. Den holder normalt ikke brønntrykk nedenfra.
+u21|Hva er forskjellen på blind shear ram og casing shear ram?|Blind shear kutter og tetter, casing shear kutter bare|Casing shear kutter og tetter, blind shear kutter bare|Begge tetter uten å kutte|Bare casing shear kan styres fra panelet|Etter casing shear må blind shear stenges for å tette brønnen.
+u22|Hvorfor løftes strengen etter kutting med casing shear?|For å få enden klar før blind shear stenges|For å senke SICP|For å åpne choke line|For å fylle riseren|Rør i veien kan hindre at blind shear tetter.
+u23|Hva er hensikten med ram-låser på subsea-BOP?|Holde rammen stengt uten hydraulisk trykk|Hindre at rammen stenges ved en feil|Øke kuttekraften|Måle tykkelsen på pakningen|Viktig ved frakobling og lang innestenging, når hydraulikken kan falle bort.
+u24|Hva er kravet i API Standard 53 til lukketid for ram på subsea-BOP?|45 sekunder eller mindre|30 sekunder eller mindre|60 sekunder eller mindre|120 sekunder eller mindre|For annular på subsea er kravet 60 sekunder. Sjekk gjeldende utgave og lokale krav.
+u25|Hva er kravet i API Standard 53 til lukketid for annular på subsea-BOP?|60 sekunder eller mindre|45 sekunder eller mindre|30 sekunder eller mindre|90 sekunder eller mindre|Ram skal stenge på 45 sekunder eller mindre.
+u26|Hvorfor monteres akkumulatorer på selve stakken?|Raskere respons og reserve hvis forsyningen ryker|For å øke vekten på BOP|For å varme opp væsken|For å måle brønntrykket|De forsyner også nødfunksjoner som autoshear og deadman.
+u27|Hvorfor må forladetrykket i subsea-akkumulatorer økes med vanndypet?|Sjøvannstrykket virker på hydraulikksiden|Nitrogen blir lettere i dypet|Poretrykket øker under BOP|Slammet i riseren er tungt|Uten korreksjon blir det nyttige væskevolumet for lite.
+u28|Hva skjer med nyttig volum per akkumulatorflaske på dypt vann?|Det blir mindre|Det blir større|Det er uendret|Det dobles per 1000 m|Høyere omgivelsestrykk gir mindre gassekspansjon mellom maks og min trykk.
+u29|Hvilken gass brukes til forlading av akkumulatorer?|Nitrogen|Oksygen|Trykkluft|Metan|Nitrogen er inert. Oksygen eller luft med hydraulikkolje kan gi eksplosjonsfare.
+u30|Du stenger en ram, men flowmåleren på panelet viser mye mindre væske enn normalt. Hva kan det bety?|Rammen har ikke gått helt igjen|Rammen er stengt og låst|Akkumulatorene er fulle|Brønnen er drept|Sammenlign med kjent lukkevolum. Lampen alene beviser ikke at funksjonen er utført.
+u31|Flowmåleren teller videre lenge etter at rammen skulle vært stengt. Hva tyder det på?|Hydraulisk lekkasje|At rammen er låst|At pit-nivået øker|At SICP faller|Vurder å bytte pod eller sette funksjonen i «block» for å isolere lekkasjen.
+u32|Hva betyr «block» på en BOP-funksjon?|Trykk er isolert fra både åpne- og lukkesiden|Funksjonen er mekanisk låst stengt|Rammen er blokkert av rør|Begge poder er av|Den kan brukes for å stoppe en lekkasje, men et element som skal holde brønnen, bør ikke settes der uten vurdering.
+u33|Den ene poden svikter mens dere borer. Hva er riktig?|Stopp og vurder etter krav og risikovurdering|Bor videre uten tiltak, siden den andre virker|Koble fra med en gang i alle tilfeller|Slå av den andre også|Redundansen er borte. Brønnen må normalt sikres før stakken trekkes for reparasjon.
+u34|Hva kan en ROV gjøre ved full svikt i kontrollsystemet?|Betjene utvalgte BOP-funksjoner via hot stab|Kutte casing med robotarmen|Styre choken på riggen|Fylle riseren med kill-slam|Intervensjonspanelet på stakken må være testet, og ROV-pumpen må ha nok rate.
+u35|Hva kan et akustisk system brukes til?|Å styre utvalgte BOP-funksjoner uten kabel|Å måle poretrykket foran bit|Å finne gass i pit|Å måle CLF|Det er en reserve for hovedsystemet. Støy fra strømning kan forstyrre signalet.
+u36|Hvorfor bør shear ram-kapasiteten vurderes med brønntrykk og slamvekt?|Trykket i brønnen motvirker lukkekraften|Trykket gjør stålet mykere|Slammet smører knivene|Kapasiteten øker alltid med dypet|Beregn med maks ventet trykk ved BOP og det sterkeste røret i bruk.
+u37|Hvordan bekreftes det at wellhead connector er riktig låst?|Overpull og trykktest|Pit-nivå|ROP|Temperatur i riseren|ROV-inspeksjon av indikator brukes også. Alle tre gir trygghet før boring.
+u38|Hvorfor overvåkes BOP-ens helning (bullseye)?|Den viser bevegelse i wellhead eller stakk|Den viser choketrykket|Den viser slamvekten|Den viser at pod er aktiv|Økt helning kan bety dårlig støtte eller utvasking rundt lederøret.
+u39|Hva er wellhead-utmatting?|Sprekkdannelse fra gjentatte bøyelaster|Tap av trykk i akkumulator|Slitasje i choken|Slamtap ved skoen|Riser- og BOP-bevegelser over tid gir sykliske laster. Tilkoblede dager loggføres.
+u40|Hva er et typisk formål med funksjonstesten av BOP?|Å vise at elementene virker fra panelene|Å finne bruddtrykket ved skoen|Å måle CLF|Å teste sementen|Den erstatter ikke trykktesten. Varier hvilken pod og hvilket panel som brukes.
+u41|Hvorfor gjøres både lavtrykks- og høytrykkstest av BOP?|Pakninger kan lekke ved lavt trykk selv om de holder høyt|Lavtrykkstesten varmer pakningen|Høytrykkstesten gir bare volumet|Lavtrykkstesten erstatter høytrykkstesten|Lavtrykkstesten tas først, fordi høyt trykk kan få en skadet pakning til å tette.
+u42|En BOP-test holder trykk først etter flere forsøk. Hva bør Supervisor gjøre?|Finne årsaken og dokumentere før godkjenning|Godkjenne den siste testen uten merknad|Senke testtrykket til den holder|Hoppe over testen|Gjentatt pumping kan skjule en skade. Avvik skal registreres og vurderes.
+u43|Hva er hovedforskjellen i brønnkontroll mellom jackup og flyterigg?|Flyteriggen har BOP på havbunnen og bevegelse|Jackupen bruker ikke BOP|Flyteriggen trenger ikke MAASP|Jackupen har lengre choke line|CLF, riser margin, hiv og frakobling kommer i tillegg på flyterigg.
+u44|Riseren skal kobles fra planlagt ved dårlig vær. Hva må være på plass først?|Testede barrierer uten slamsøylen i riseren|Full riser med kill-slam|Åpen annular|Strengen gjennom shear ram|Brønnen må være sikker uten hydrostatikken i riseren. Fortreng riseren til sjøvann før frakobling.
+c1|Hva er choke line-friksjon (CLF)?|Trykktapet når slam sirkuleres opp choke line|Trykket over selve choken|Friksjonen i borestrengen|Trykket i kill line når den er statisk|På dypt vann kan den være stor nok til å bryte formasjonen hvis den overses.
+c2|Hvordan finner du CLF fra to SCR-målinger?|Trykk via choke line minus trykk via riser|Trykk via riser minus SIDPP|Summen av begge trykkene|SICP minus SIDPP|Mål med samme rate og samme slam, og med choken helt åpen.
+c3|Hvorfor overses CLF ofte på overflate-BOP?|Linjen er kort og friksjonen liten|Linjen brukes ikke|Slammet er lettere der|SICP er alltid null|På subsea er linjen like lang som vanndypet og har liten diameter.
+c4|Hvilken faktor påvirker CLF mest?|Pumperaten|Poretrykket|Dybden på skoen|Vekt på bit|Friksjonen øker tilnærmet med kvadratet av raten. Diameter og linjelengde er gitt av utstyret.
+c5|Choketrykket holdes på SICP mens pumpen kjøres opp, og CLF overses. Hva skjer?|BHP øker med CLF|BHP faller med CLF|BHP er konstant|Bare trykket i riseren endres|Økningen treffer også skoen og kan gi tap.
+c6|SICP er 15 bar og CLF 25 bar. Hva skjer når pumpen er på kill rate med helt åpen choke?|BHP blir ca. 10 bar for høyt|BHP blir ca. 10 bar for lavt|BHP blir akkurat riktig|BHP blir ca. 40 bar for høyt|Choketrykket kan ikke bli lavere enn null. Senk raten eller bruk begge linjene.
+c7|CLF er større enn SICP. Hva er det beste tiltaket?|Lavere kill rate eller retur i både choke og kill line|Høyere kill rate|Tyngre slam i choke line|Å stenge choken mer|Begge tiltak senker friksjonen, så BHP kan holdes nær målet.
+c8|Hva mister du hvis kill line også brukes til retur?|En statisk linje for å lese trykket ved BOP|Muligheten til å lese DP-trykket|All kontroll på pumperaten|Muligheten til å stenge BOP|Fordelen er lavere friksjon. Avveiningen må være gjort på forhånd.
+c9|Når bør CLF måles på nytt?|Ved endret slamvekt eller slamegenskaper|Bare når riseren kjøres|Bare etter et kick|Hver gang bit byttes, og ellers aldri|Mål også etter lengre tids endring i temperatur eller hvis linjen kan være delvis plugget.
+c10|Hvordan kan CLF måles uten å belaste åpent hull?|Pumpe ned choke line og ta retur i riseren|Pumpe ned strengen med stengt choke|Bleede kill line til null|Stenge begge failsafe-ventilene|Trykket på overflaten er da omtrent friksjonen i linjen, når slammet er likt på begge sider.
+c11|Hvorfor kan CLF bli høyere enn målt hvis choke line har stått lenge?|Kaldt slam har gelet|Slammet har blitt lettere|Linjen har utvidet seg|Vanndypet har økt|Sirkuler linjene jevnlig, og bryt gel før killen.
+c12|Barytt har satt seg i choke line. Hva er konsekvensen?|Linjen kan plugges når du trenger den|CLF blir null|MAASP øker|SICP leses alltid riktig|Skyll linjene regelmessig. Noen lar dem stå med feststofffri væske og korrigerer for tettheten.
+c13|Hva viser et trykk på statisk kill line under killen?|Trykket ved BOP minus hydrostatikken i linjen|CLF alene|Pumpetrykket|Trykket ved bit|Uten strøm er det ingen friksjon i linjen. Den er derfor en god referanse ved rateendring.
+c14|Kill line står med 40 bar og choketrykket er 25 bar på kill rate. Begge linjer har likt slam. Hva er CLF?|15 bar|65 bar|25 bar|40 bar|Differansen mellom statisk og strømmende linje er friksjonen.
+c15|Kill line leser likt med choke line før pumpestart. Hva skjer med differansen når raten øker?|Den øker med friksjonen i choke line|Den er alltid null|Den blir lik SIDPP|Den faller under null|Kill line holdes konstant, mens choketrykket synker med CLF.
+c16|Hva skjer med CLF når gass passerer opp choke line?|Den endres, og beregnet verdi gjelder ikke lenger|Den er helt konstant|Den blir lik SICP|Den blir alltid null|Tetthet og hastighet endres. Styr etter DP-trykket, med tregheten i minnet.
+c17|Hvorfor er det risikabelt å styre bare etter choketrykk mens gass er i choke line?|Hydrostatikken i linjen endres hele tiden|Choketrykket kan ikke måles|DP-trykket er da ugyldig|Pumpen må stå|Riktig choketrykk endres raskt. DP-trykket på riktig rate viser BHP.
+c18|Hva er den riktige sammenhengen for trykket ved BOP under kill?|Choketrykk + CLF + hydrostatikk i choke line|Choketrykk − CLF − hydrostatikk i choke line|Choketrykk alene|DP-trykk + CLF|Alle tre virker nedover mot brønnen.
+c19|ICP er lest 20 bar over beregnet verdi etter oppkjøring på subsea. CLF er 20 bar. Hva er mest sannsynlig feilen?|CLF ble ikke kompensert|SIDPP var for lav|Dysen er vasket ut|Kill-slam er for lett|BHP er 20 bar for høyt. Bekreft med kill line før du åpner choken.
+c20|SCR er tatt bare med retur gjennom riseren. Hva mangler for en subsea-kill?|CLF|ICP|SIDPP|Pumpens slagvolum|Ta begge målingene ved minst to rater, og oppgi dem i kill sheet.
+c21|Når bør SCR tas på nytt?|Etter bytte av slamvekt, BHA eller bit og ved større dybdeøkning|Bare når nytt mannskap kommer om bord|Bare ved starten av brønnen|Kun etter BOP-test|Ofte tas de også hvert skift. Bruk alltid måling fra samme pumpe som skal brukes i killen.
+c22|Hvor skal SCR-trykket leses?|På manometeret som brukes under killen|På det nærmeste manometeret på pumpen|På trip tank|På BOP-panelet|Ulike manometre gir ulike verdier. Bruk choke-panelets måler.
+c23|Rangert etter CLF, hva gir lavest friksjon ved samme rate?|Choke og kill line parallelt|Choke line alene|Kill line alene|Choke line med tyngre slam|Halv rate i hver linje gir omtrent en firedel av friksjonen.
+c24|Hva skjer med marginen til bruddtrykk når pumpen startes med korrekt CLF-kompensasjon?|Den er omtrent uendret i forhold til statisk innestenging|Den øker med CLF|Den blir halvert|Den blir null|Trykket ved BOP holdes likt. Bare ringromsfriksjonen under BOP kommer i tillegg.
+c25|Kill-slammet når choke line mot slutten av killen. Choken er helt åpen, og DP-trykket stiger over FCP. Hva er forklaringen?|CLF er høyere med kill-slam enn med opprinnelig slam|Brønnen har sparket igjen|SIDPP har økt|Strengen har washout|Senk pumperaten hvis marginen til bruddtrykket er liten.
+c26|Du må redusere raten på grunn av høy CLF. Hva må være kjent før endringen?|SCR-trykk og CLF ved den nye raten|Bare vanndypet|Bare pit-volumet|Ny LOT|Ta derfor SCR og CLF ved flere rater før hver seksjon.
+c27|Vanndypet er 1200 m. Hva gjelder om trykksignalet gjennom choke line?|Det kommer forsinket fram|Det kommer momentant|Det kommer aldri fram|Det går bare med pumpen av|Regn med forsinkelse i både choke line, ringrom og streng før DP reagerer.
+c28|Choke line har mindre innvendig diameter på én rigg enn på en annen. Hva betyr det?|CLF fra forrige rigg kan ikke brukes|CLF blir lavere|CLF avhenger bare av vanndypet|MAASP blir høyere|Friksjonen er svært følsom for diameteren. Mål på riggen du er på.
+h1|Gass er kommet over subsea-BOP og stiger i riseren. Hva er riktig prinsipp?|Steng BOP og led riserstrømmen gjennom diverter|Steng diverter og alle overbordlinjer|Åpne choken helt|Bullhead riseren|Diverteren skal lede bort, ikke stenge inn. Minst én overbordlinje må være åpen.
+h2|Hvorfor må overbordlinjen åpne før diverterpakningen stenger?|Ellers bygges det trykk i svakt utstyr|Ellers blir CLF for høy|Ellers faller SIDPP|Ellers starter ikke booster|Diverter, slip joint og riser tåler lite innvendig trykk. Rekkefølgen er normalt automatisert.
+h3|Hvilken overbordlinje velger du ved gass i diverteren?|Den på le side|Den på lo side|Den korteste uansett vind|Begge uansett vindretning|Gassen skal bort fra riggen, folk og luftinntak.
+h4|Hvorfor er gass løst i oljebasert slam i riseren spesielt farlig?|Den går ut av løsning raskt nær overflaten|Den øker BHP kraftig|Den fryser i pit|Den synker mot BOP|Riseren kan tømme seg med liten varseltid. Brann, utslipp og riserkollaps er mulige følger.
+h5|Hva skjer i brønnen hvis gass tømmer deler av riseren mens BOP er åpen?|BHP faller, og mer influks kan komme inn|BHP øker, og skoen sprekker|BHP er uendret|Bare SIDPP faller|Derfor stenges BOP først når gass i riseren mistenkes.
+h6|BOP er stengt, og riseren har mulig gass. Hvordan bør riseren sirkuleres?|Kontrollert og sakte via booster, med diverter klar|Raskest mulig med alle pumper|Ikke i det hele tatt, uansett|Ned gjennom choke line med åpen BOP|Lav rate gir håndterbar gassrate på toppen. Pauser kan være nødvendig.
+h7|Hva trengs for at gasshydrater skal dannes?|Gass, fritt vann, lav temperatur og høyt trykk|Gass, olje, høy temperatur og lavt trykk|Bare lav temperatur|Saltvann og høy temperatur|Forholdene ved havbunnen på dypt vann passer godt, særlig etter lang innestenging.
+h8|Hvor er hydrater mest kritiske i en subsea-kill?|I BOP, choke og kill line|I pit|I borestrengen på bunn|I sementen bak casing|De kan blokkere linjene og hindre at ram åpner, eller at koblinger løsner.
+h9|Hva forebygger hydrater i vannbasert slam?|Salt og glykol|Mer bentonitt|Mer barytt|Ferskvann|Inhibitorene flytter grensen for hydratdannelse mot lavere temperatur.
+h10|Hva er en vanlig måte å behandle en hydratplugg på?|Varme, trykkreduksjon eller metanol/glykol|Høyere trykk og lavere temperatur|Mer slamvekt i riseren|Lang ventetid med stengt choke|Trykket må tas ned forsiktig. En løs plugg med trykkforskjell kan bli et prosjektil.
+h11|Hvorfor er lang stillstand under en subsea-kill uheldig?|Slammet ved BOP kjøles, og hydrater kan dannes|Slammet blir lettere for hver time|CLF blir null|Formasjonen blir sterkere|Kom i gang med sirkulasjonen, og vurder inhibitor i choke og kill line.
+h12|Hva er grunn gass?|Gass i grunne lag før BOP er installert|Gass i toppen av pit|Gass i choke line|Gass med lavt H₂S-innhold|Kort avstand til havbunnen gir svært liten tid, og bruddstyrken er for lav til å stenge inn.
+h13|Hvorfor stenges ikke brønnen inn ved grunn gass?|Formasjonen kan sprekke til havbunnen|Gassen er for tung|Trykket er alltid null|BOP er for sterk|Vedtatt strategi er normalt dynamisk kill, tungt slam eller å la den dø ut og flytte.
+h14|Hva er fordelen med å bore topphullet uten riser?|Gassen kommer ut ved havbunnen, ikke på riggen|Hydrostatisk trykk blir høyere|Kaks kommer til overflaten|SIDPP kan leses|Spredning i sjøen gir mer tid, men gass kan fortsatt nå overflaten ved riggen.
+h15|Hvorfor bores et pilothull i områder med mulig grunn gass?|Mindre hull gir mindre strømning og lettere dynamisk kill|Mindre hull gir lavere friksjon|Større rate kan strømme|Casing kan settes direkte i det|Høyere ringromsfriksjon i lite hull hjelper til med å stoppe strømningen.
+h16|Hva er prinsippet for dynamisk kill?|Høy pumperate gir friksjon som øker BHP|Lav rate reduserer CLF|Choken stenges gradvis|Gass bullheades i riseren|Den brukes når brønnen ikke kan stenges inn. Tungt slam bør stå klart.
+h17|Hvordan bør riggen flyttes hvis gass bobler opp under den?|På tvers av eller mot strøm og vind, bort fra gassen|Med strømmen, sammen med gassen|Ikke flyttes|Rett over brønnen|Planen må finnes før spud, og posisjonering eller ankere må være klare til rask handling.
+h18|Hva er shallow water flow?|Strømning av overtrykt vann fra grunne sander|Tap av sjøvann til riseren|Tidevannsstrøm rundt BOP|Vann i sementen|Det kan vaske ut rundt lederøret og svekke støtten til wellhead.
+h19|Hvordan overvåkes brønnen ved boring uten riser?|ROV ser etter strømning ved wellhead|Pit-nivået viser alt|SICP leses på choken|Trip tank måler returen|Det er ingen retur til riggen. PWD og sonar kan støtte observasjonen.
+h20|Hva er riser margin?|Ekstra slamvekt som holder brønnen i balanse uten riser|Ekstra strekk i tensionerne|Klaringen mellom riser og streng|Reservevolum av slam i riseren|Den dekker tapet av hydrostatikk når riserslammet byttes med sjøvann.
+h21|Hvorfor kan riser margin ofte ikke brukes på dypt vann?|Nødvendig slamvekt ville overstige bruddtrykket|Sjøvannet er for tungt|Riseren er for kort|BOP har ikke plass|Da må mekaniske barrierer, særlig shear ram, sikre brønnen ved frakobling.
+h22|Hvilke tennkilder og farer må håndteres ved gass på vei opp i riseren?|Stans varmt arbeid og klargjør brannvann og mønstring|Fortsett varmt arbeid utendørs|Steng ventilasjonen i boligen til slutt|Vent til gassen måles på dekk|Varsle bro og kontrollrom straks. Gassen kan komme raskere enn ventet.
+b1|Hva er en brønnbarriere?|En konvolutt av elementer som hindrer utilsiktet strømning|Et enkelt manometer|En prosedyre på papir|Sikkerhetssonen rundt riggen|NORSOK D-010 deler den i elementer med egne akseptkriterier.
+b2|Hva er en common well barrier element?|Et element som inngår i begge barrierer|Et element som er helt uavhengig|Et element uten krav til test|Et element på overflaten|Det krever risikovurdering, fordi én feil kan svekke begge barrierene.
+b3|Hva skal en brønnbarriereskisse (WBS) vise?|Barrierene, elementene og hvordan de er verifisert|Bare casingdybdene|Bare hvem som er på vakt|Slamkostnaden per seksjon|Den skal være oppdatert for operasjonen som pågår, ikke bare for boreprogrammet.
+b4|Barriereelementet kan ikke testes i strømningsretningen. Hva er riktig?|Test fra andre siden hvis det er vurdert og dokumentert|La være å nevne det|Anta at det holder|Senk testtrykket til null|Det må begrunnes at testen er representativ for lastretningen.
+b5|Hva er hensikten med en inflow-test (negativ test)?|Å vise at barrieren holder trykk fra formasjonssiden|Å finne bruddtrykket|Å måle pumpens effekt|Å teste BOP mot høyt trykk ovenfra|Trykket over barrieren senkes, og brønnen overvåkes for strømning.
+b6|DP-trykket bygger seg opp under en inflow-test, mens kill line ikke flower. Hva gjør du?|Behandler testen som mislykket til avviket er forklart|Godkjenner den, siden kill line er stille|Skriver det av som måleravvik|Fortsetter fortrengningen|Uforklart trykk er et varsel. Slik feiltolkning var en del av Macondo-ulykken.
+b7|Hva må være fastsatt før en inflow-test starter?|Akseptkriterier, varighet og ansvar|Bare starttidspunktet|Bare hvem som skriver rapporten|Datoen for neste BOP-test|Klare kriterier på forhånd hindrer at resultatet tilpasses ønsket konklusjon.
+b8|Riseren skal fortrenges til sjøvann etter sementering. Hva er det viktigste for Supervisor?|At barrierene er verifisert uten slamsøylen|At fortrengningen går raskest mulig|At pit-alarmen er av under overføringen|At BOP er åpen til slutt|Volumkontroll må opprettholdes gjennom hele fortrengningen.
+b9|Sementen er pumpet etter plan uten tap. Er den da en verifisert barriere?|Nei, den må verifiseres etter kriteriene|Ja, alltid|Ja, hvis pumpen virket|Ja, etter én time|Riktig pumping er en indikasjon. Trykktest, logging eller annen verifikasjon trengs etter bruken.
+b10|Boreprogrammet må endres på grunn av uventet poretrykk. Hva kreves?|Endringshåndtering (MOC) med risikovurdering|Muntlig avtale på boredekk|Ingen ting hvis slammet er tilgjengelig|Bare melding etter operasjonen|Endringen kan påvirke barrierer, kick-toleranse og casingdesign.
+b11|Hva er et bridging document?|Dokumentet som avklarer hvilke prosedyrer som gjelder mellom partene|Tegningen av broen til riggen|Sertifikatet for BOP|Loggen fra BOP-panelet|Operatør og rigg kan ha ulike krav. Uenighet må avklares før boring.
+b12|Hvorfor er trip drills og pit drills viktige?|De trener rask deteksjon og innestenging|De erstatter BOP-testen|De beviser at slammet er tungt nok|De er bare et krav til papirer|Mål tiden, gi tilbakemelding og følg opp svakhetene.
+b13|En drill viser at innestengingen tok dobbelt så lang tid som målet. Hva gjør du?|Går gjennom årsaken og gjentar øvelsen|Skriver ned måltiden i rapporten|Endrer målet til den nye tiden|Venter til neste brønn|Kick-toleransen bygger på en antatt reaksjonstid.
+b14|Hva er viktigst i en overlevering midt i en brønnkontrollhendelse?|Trykk, volum, ventilstatus, plan og hvem som har ansvar|Bare hvor lenge skiftet varte|Bare siste slamvekt|At den går fort og muntlig|Bruk skriftlig logg, gå gjennom panelet sammen, og bekreft at budskapet er forstått.
+b15|Borer sier at brønnen kanskje flower, men er usikker. Hva bør Supervisor signalisere?|At det er riktig å stenge inn ved tvil|At borer må ha bevis først|At det må avklares med land først|At vi venter til pit-alarmen går|En kultur der feil innestenging er akseptert, gir mindre influks.
+b16|Hvilken rolle har Supervisor under selve killen?|Lede etter plan, overvåke helheten og sikre kommunikasjon|Betjene både pumpe og choke alene|Forlate boredekket for å skrive rapport|Bare gi beskjed til land|Roller må være fordelt på forhånd: choke, pumpe, slam, logg og kommunikasjon.
+b17|Hva bør gjennomgås i et pre-kill-møte?|Metode, trykkgrenser, roller og plan for avvik|Bare hvem som skal på neste helikopter|Bare kostnadene|Forrige brønns boretid|Ta med chokeplugging, pumpesvikt, tap, gass i separator og frakobling.
+b18|Under killen avviker trykkene fra planen. Hva er den beste første reaksjonen?|Stopp kontrollert og steng inn hvis årsaken er uklar|Fortsett til planen stemmer igjen|Åpne choken helt|Øk pumperaten|En stengt brønn gir tid til å analysere. Overvåk migrasjon mens dere vurderer.
+b19|Hva er bekreftelsesskjevhet (confirmation bias) i brønnkontroll?|Å tolke signaler slik at de passer det man alt tror|Å bekrefte ordre høyt og tydelig|Å kontrollere manometeret to ganger|Å bruke to uavhengige målinger|Motvirk den ved å spørre hva som ville vist at vi tar feil.
+b20|Hvorfor brukes toveis bekreftelse (closed loop) på boredekk?|For å sikre at beskjeden er mottatt og forstått|For å spare tid på radioen|For å unngå logging|For å la flere gi ordre samtidig|Mottaker gjentar beskjeden, og avsender bekrefter.
+b21|To kritiske alarmer har vært slått av fordi de forstyrret. Hva er riktig?|Få dem på igjen og finn årsaken til støyen|La dem være av til skiftet er over|Øk grensene så de aldri slår ut|Be mudlogger om å ta over uten avtale|Utkobling av sikkerhetskritiske alarmer krever godkjenning og kompenserende tiltak.
+b22|Hva må være avklart før ukuttbart utstyr kjøres gjennom BOP?|Tiltak hvis brønnen flower eller riggen drifter av|Bare hvor tungt utstyret er|Bare hvem som eier utstyret|Fargen på utstyret i tally|Minimer tiden, ta flowcheck først, og varsle DP-operatøren.
+b23|Et H₂S-varsel går under utsirkulering. Hva er første prioritet?|Beskytte personellet|Fullføre sirkulasjonen for enhver pris|Ta en slamprøve|Oppdatere rapporten|Bruk pusteluft, mønstre til sikkert område, og steng inn hvis det er nødvendig.
+b24|Hva kjennetegner god beredskap for relief well i planleggingen?|Mulig plassering og rigg er vurdert på forhånd|Den planlegges først etter en utblåsning|Den erstatter BOP|Den gjelder bare landbrønner|En avlastningsbrønn tar lang tid. Data om brønnbanen må være gode nok til å treffe.`).split('\n').forEach(l=>{const p=l.split('|');MC.push([p[0],p[0][0],p[1],p.slice(2,6),p[6]])});
+
+`o1s|i|Sett innestenging under boring med subsea-BOP i riktig rekkefølge.|Stopp rotasjon og løft til space-out|Stopp pumper og booster, ta flowcheck|Steng annular|Åpne failsafe-ventilene på choke line|Varsle nøkkelpersonell|Registrer SIDPP, SICP, pit gain og tid|Choken står stengt fra før. Riggens godkjente prosedyre går alltid foran.
+o3s|m|Sett Wait and Weight på subsea i riktig rekkefølge.|Steng inn og les stabile trykk|Vekt opp slammet til KMW|Kjør pumpen opp med konstant kill line-trykk|La DP falle fra ICP til FCP til slammet når bit|Hold FCP til kill-slam er på overflaten|Bytt riser og linjer til kill-slam|Riser og linjer må byttes før BOP åpnes.
+o4s|m|Sett Driller’s Method på subsea i riktig rekkefølge.|Kjør pumpen opp med konstant kill line-trykk|Hold ICP til influksen er ute|Steng inn og sjekk at SIDPP = SICP|Pump kill-slam til bit etter plan|Hold FCP til kill-slam er på overflaten|Bytt riser og linjer til kill-slam|Første sirkulasjon fjerner influksen, andre dreper brønnen.
+o5|c|Sett måling av choke line-friksjon i riktig rekkefølge.|Sirkuler på SCR med retur i riseren|Les av pumpetrykket|Steng BOP og åpne choke line med åpen choke|Sirkuler på samme SCR gjennom choke line|Les av pumpetrykket på nytt|Trekk første trykk fra det andre|Pass på at friksjonen ikke bryter ned svak formasjon under målingen.
+o6|c|Pumpen skal kjøres opp uten statisk kill line. Sett stegene i rekkefølge.|Noter SICP og CLF for valgt rate|Åpne choken litt og start pumpen sakte|Senk choketrykket trinnvis mens raten øker|Nå kill rate med choketrykk SICP − CLF|Sammenlign DP-trykket med beregnet ICP|En tabell med choketrykk per rate gjør oppkjøringen enklere.
+o7|h|Sett fjerning av innestengt gass i BOP etter en kill i riktig rekkefølge.|Isoler brønnen med en nedre ram|Fortreng choke/kill line med lett væske|Avlast gassen opp choke line|Bytt riser og linjer til kill-slam|Åpne BOP med diverter klar og ta flowcheck|Prinsippet er å la gassen ekspandere opp linjen, ikke i riseren. Detaljene varierer med stakken.
+o8|u|Sett hang-off på subsea-BOP i riktig rekkefølge.|Bekreft posisjonen til tool joint|Steng riktig pipe ram|Senk tool joint forsiktig ned på rammen|Sett av planlagt vekt|Juster kompensatoren til resten av vekten|Rammen må være godkjent for vekten og rørdimensjonen.
+o9|u|Sett hendelsene i en nødfrakobling i riktig rekkefølge.|Riggen når rød grense|EDS aktiveres|Shear ram kutter og tetter|LMRP løsner fra stakken|Riser og LMRP løftes klar|Sekvensen er forhåndsprogrammert og må passe til røret som står i BOP.
+o10|m|Sett volumetrisk metode i riktig rekkefølge.|La trykket stige med sikkerhetsmargin|La trykket stige med et arbeidstrykk|Bleed beregnet volum ved konstant casingtrykk|Steng choken og la trykket stige igjen|Gjenta til gassen er ved overflaten|Volumet per trinn svarer til arbeidstrykket i hydrostatikk.
+o11|m|Sett én runde med lubricate and bleed i riktig rekkefølge.|Pump inn et kjent volum slam|Vent til slammet har falt gjennom gassen|Beregn hydrostatikken av volumet|Bleed gass til trykket er redusert tilsvarende|Gjenta med nytt volum|Stopp bleedingen hvis slam kommer ved choken.
+o12|m|Sett stripping inn i brønnen i riktig rekkefølge.|Kontroller at FOSV og inside-BOP er montert|Åpne FOSV mot inside-BOP|Juster lukketrykket på annular|Senk røret sakte gjennom elementet|Bleed rørets lukkede deplasement|Fyll røret og før trykk- og volumlogg|På flyterigg må hivet kompenseres, og stripping må vurderes særskilt.
+o13|s|Sett en LOT i riktig rekkefølge.|Bor ut sko og noen meter ny formasjon|Sirkuler til jevn slamvekt|Steng BOP|Pump sakte og plott trykk mot volum|Stopp når kurven bøyer av|Regn leak-off-trykket om til EMW|Jevn slamvekt er nødvendig for riktig hydrostatikk.
+o14|h|Det er mistanke om gass over BOP. Sett tiltakene i rekkefølge.|Stopp pumpene|Steng BOP|Led riseren gjennom diverter på le side|Overvåk riseren til den er stabil|Sirkuler riseren kontrollert med booster|Varsling og fjerning av tennkilder går parallelt. Følg riggens prosedyre.
+o15|i|Finn SIDPP med float i strengen. Sett stegene i rekkefølge.|Vent til SICP er stabil|Pump sakte ned strengen|Se at DP-trykket flater ut når floaten åpner|Stopp pumpen når SICP begynner å øke|Trekk SICP-økningen fra DP-trykket|Pump i små trinn for å unngå innestengt trykk.
+o16|b|Sett en inflow-test i riktig rekkefølge.|Avklar plan, kriterier og ansvar|Trykktest barrieren og klargjør BOP|Senk hydrostatisk trykk over barrieren|Overvåk strømning og trykk i avtalt tid|Vurder resultatet mot kriteriene|Dokumenter før neste operasjon|Uforklarte trykk betyr at testen ikke er godkjent.
+o17|k|Hullet har tatt for lite under tripping, men flowcheck er negativ. Sett stegene i rekkefølge.|Stopp trekkingen og ta flowcheck|Kjør tilbake til bunn mens volum overvåkes|Sirkuler bottoms up kontrollert|Ta ny flowcheck|Vurder slamvekt og trekkehastighet|Trekk ut på nytt|Flower brønnen underveis, stenges den inn.
+o18|u|Sett planlagt frakobling ved uvær i riktig rekkefølge.|Sett barrierer i brønnen|Trykktest barrierene|Fortreng riseren til sjøvann|Bekreft at BOP er stengt|Koble fra LMRP|Brønnen må være sikker uten slamsøylen i riseren.
+o19|c|Sett hendelsene ved choke line i riktig rekkefølge når gass sirkuleres ut.|Senk raten før gassen når BOP|Gass erstatter slam i choke line|Øk choketrykket raskt|Slam følger etter gassen inn i linjen|Senk choketrykket raskt|Liten kapasitet i linjen gjør at endringene kommer fort.
+o20|r|Sett beregningene i et kill sheet i logisk rekkefølge.|Beregn formasjonstrykket fra SIDPP|Beregn kill-slamvekten|Beregn ICP|Beregn FCP|Lag trykkplan fra ICP til FCP|FCP trenger kill-slamvekten, og trykkplanen trenger både ICP og FCP.`.split('\n').forEach(l=>{const p=l.split('|');ORD.push([p[0],p[1],p[2],p.slice(3,-1),p.at(-1)])});
+
+// Regneoppgaver. T(spørsmål, enhet, desimaler, svar, utregning, toleranse, tema)
+const T=(q,u,d,a,e,p=.01,t='r')=>({q,u,d,...pct(a,Math.max(p,.51*10**-d/Math.abs(a))),e:`${e} = ${nf(a,d)} ${u}`,t}), f1=x=>nf(x,1), f2=x=>nf(x,2), SW=1.03;
+Object.assign(GEN,{
+n13:r=>{const m=r(1.2,1.6,.05),L=r(5,12,1)*28,c=r(36,40,1),h=4*L/(c-4);return T(`Du trekker ${L} m tørt rør uten å fylle hullet. Stålfortrengning 4,0 l/m, casingkapasitet ${c} l/m, slam ${f2(m)} sg. Hvor mye faller BHP?`,'bar',1,K*m*h,`Nivåfall 4,0 × ${L} / (${c} − 4,0) = ${f1(h)} m. 0,0981 × ${f2(m)} × ${f1(h)}`,.02)},
+n14:r=>{const m=r(1.2,1.6,.05),L=r(3,8,1)*28,c=r(70,78,1),h=13*L/(c-13);return T(`Du trekker ${L} m vått rør uten å fylle. Stål 4,0 l/m, rørkapasitet 9,0 l/m, casingkapasitet ${c} l/m, slam ${f2(m)} sg. Hvor mye faller BHP?`,'bar',1,K*m*h,`Nivåfall 13,0 × ${L} / (${c} − 13,0) = ${f1(h)} m. 0,0981 × ${f2(m)} × ${f1(h)}`,.02)},
+n15:r=>{const n=r(5,20,1),s=r(3.8,5,.1);return T(`Du trekker ${n} stands à 28 m tørt rør med stålfortrengning ${f1(s)} l/m. Hvor mye skal hullet ta?`,'l',0,n*28*s,`${n} × 28 × ${f1(s)}`)},
+n16:r=>{const D=[8.5,12.25,17.5][r(0,2,1)],o=[5,5.5,5.875][r(0,2,1)];return T(`Hva er ringromskapasiteten mellom ${nf(D,2)}" hull og ${nf(o,3)}" borerør?`,'l/m',1,.5067*(D*D-o*o),`0,5067 × (${nf(D,2)}² − ${nf(o,3)}²)`)},
+n17:r=>{const i=r(3,5,.25);return T(`Hva er kapasiteten i et rør med ${nf(i,2)}" innvendig diameter?`,'l/m',2,.5067*i*i,`0,5067 × ${nf(i,2)}²`)},
+n18:r=>{const m=r(1.2,1.6,.05),d=r(2000,4500,100),p=r(8,25,1);return T(`Slamvekten er ${f2(m)} sg, TVD ${d} m og friksjonstapet i ringrommet ${p} bar. Hva er ECD?`,'sg',2,m+p/(K*d),`${f2(m)} + ${p} / (0,0981 × ${d})`,.001)},
+n19:r=>{const m=r(1.25,1.75,.01),d=r(2000,4500,100);return T(`ECD er ${f2(m)} sg ved ${d} m TVD. Hva er BHP under sirkulasjon?`,'bar',1,K*m*d,`0,0981 × ${f2(m)} × ${d}`)},
+n20:r=>{const v=r(1,3,.5),a=r(350,600,50),b=r(50,150,25);return T(`En gassinfluks på ${f1(v)} m³ står ved ${a} bar. Hva blir volumet ved ${b} bar? Bruk Boyles lov.`,'m³',1,v*a/b,`${f1(v)} × ${a} / ${b}`)},
+n21:r=>{const m=r(1.2,1.6,.05),p=r(10,40,5);return T(`Trykkene øker ${p} bar per time i en stengt brønn med ${f2(m)} sg slam. Hvor fort migrerer gassen?`,'m/time',0,p/(K*m),`${p} / (0,0981 × ${f2(m)})`)},
+n22:r=>{const m=r(1.2,1.5,.05),d=r(2000,4000,100),s=r(15,50,1),P=Math.round(K*m*d+s);return T(`Formasjonstrykket er ${P} bar ved ${d} m TVD, og slamvekten er ${f2(m)} sg. Hvilken SIDPP ventes?`,'bar',1,P-K*m*d,`${P} − 0,0981 × ${f2(m)} × ${d}`,.02)},
+n23:r=>{const m=r(1.2,1.6,.05),s=r(15,40,5),h=r(100,250,10),g=.02;return T(`SIDPP er ${s} bar, slam ${f2(m)} sg. Influksen er ${h} m høy med gradient 0,020 bar/m. Hvilken SICP ventes?`,'bar',1,s+(K*m-g)*h,`${s} + (0,0981 × ${f2(m)} − 0,020) × ${h}`)},
+n24:r=>{const d=r(1000,2500,100),a=r(24,36,2);return T(`Luftgapet er ${a} m. Poretrykket er normalt med sjøvann 1,03 sg. Hva er EMW fra boredekk ved ${d} m TVD?`,'sg',3,SW*(d-a)/d,`1,03 × (${d} − ${a}) / ${d}`,.001,'g')},
+n25:r=>{const L=r(400,1500,50),c=r(22,25,.5),o=r(16,20,.5);return T(`Åpent hull er ${L} m med ringromskapasitet ${f1(c)} l/m. Pumpen gir ${f1(o)} l per slag. Hvor mange slag er det fra bit til sko?`,'slag',0,L*c/o,`${L} × ${f1(c)} / ${f1(o)}`)},
+n26:r=>{const n=r(1200,6000,100),s=r(20,40,5);return T(`Det er ${n} slag igjen ved ${s} spm. Hvor lang tid tar det?`,'min',0,n/s,`${n} / ${s}`)},
+n27:r=>{const a=r(20,40,1),c=r(8,35,1);return T(`SCR-trykket er ${a} bar via riser og ${a+c} bar via choke line på samme rate. Hva er CLF?`,'bar',0,c,`${a+c} − ${a}`,.01,'c')},
+n28:r=>{const c=r(8,20,1),s=c+r(10,40,1);return T(`SICP er ${s} bar og CLF ${c} bar på kill rate. Hva skal choketrykket være når pumpen er på kill rate?`,'bar',0,s-c,`${s} − ${c}`,.01,'c')},
+n29:r=>{const M=r(50,100,1),c=r(8,25,1);return T(`Statisk MAASP er ${M} bar, og CLF er ${c} bar. Hva er høyeste choketrykk på kill rate mens skoen er begrensende?`,'bar',0,M-c,`${M} − ${c}`,.01,'c')},
+n30:r=>{const c=r(12,30,1),a=r(35,50,5),b=r(15,30,5);return T(`CLF er ${c} bar ved ${a} spm. Omtrent hva er den ved ${b} spm? Regn med kvadratisk sammenheng.`,'bar',1,c*(b/a)**2,`${c} × (${b} / ${a})²`,.02,'c')},
+n31:r=>{const c=r(12,30,1),m=r(1.2,1.5,.05),k=+(m+r(.05,.15,.01)).toFixed(2);return T(`CLF er ${c} bar med ${f2(m)} sg slam. Hva blir den med ${f2(k)} sg kill-slam på samme rate?`,'bar',1,c*k/m,`${c} × ${f2(k)} / ${f2(m)}`,.01,'c')},
+n32:r=>{const w=r(200,800,50),a=r(24,32,2),m=r(1.2,1.4,.05),d=w+r(2500,4000,100),x=m*(w+a)-SW*w,b=d-a-w;return T(`Vanndyp ${w} m, luftgap ${a} m, TVD ${d} m. Slam ${f2(m)} sg, sjøvann 1,03 sg. Hvor mye ekstra slamvekt trengs for å beholde dagens BHP uten riser?`,'sg',3,x/b,`(${f2(m)} × ${w+a} − 1,03 × ${w}) / (${d} − ${a} − ${w})`,.02,'h')},
+n33:r=>{const w=r(200,1500,50),a=r(24,32,2),m=r(1.2,1.6,.05);return T(`Riseren kobles fra. Vanndyp ${w} m, luftgap ${a} m, slam ${f2(m)} sg, sjøvann 1,03 sg. Hvor mye faller BHP?`,'bar',1,K*(m*(w+a)-SW*w),`0,0981 × (${f2(m)} × ${w+a} − 1,03 × ${w})`,.01,'h')},
+n34:r=>{const w=r(200,1500,50),a=r(24,32,2),m=r(1.2,1.6,.05),d=w+r(1500,3000,100);return T(`Riseren er frakoblet. TVD ${d} m, vanndyp ${w} m, luftgap ${a} m, slam under BOP ${f2(m)} sg, sjøvann 1,03 sg. Hva er hydrostatisk trykk på bunn?`,'bar',1,K*(m*(d-a-w)+SW*w),`0,0981 × (${f2(m)} × ${d-a-w} + 1,03 × ${w})`,.01,'h')},
+n35:r=>{const w=r(200,800,50),a=r(24,32,2),d=w+r(2500,3500,100),P=Math.round(K*r(1.15,1.4,.05)*d),b=d-a-w;return T(`Formasjonstrykket er ${P} bar ved ${d} m TVD. Vanndyp ${w} m, luftgap ${a} m, sjøvann 1,03 sg. Hvilken slamvekt balanserer brønnen uten riser?`,'sg',2,(P-K*SW*w)/(K*b),`(${P} − 0,0981 × 1,03 × ${w}) / (0,0981 × ${b})`,.005,'h')},
+n36:r=>{const w=r(300,1500,50),i=[3,3.5,4,4.5][r(0,3,1)];return T(`Choke line er ${w} m lang med ${nf(i,1)}" innvendig diameter. Hva er volumet?`,'l',0,.5067*i*i*w,`0,5067 × ${nf(i,1)}² × ${w}`,.01,'c')},
+n37:r=>{const w=r(300,1500,50),v=.5067*(19.5**2-25);return T(`Riseren er ${w} m med 19,5" ID, og borerøret er 5". Hva er ringromsvolumet?`,'m³',1,v*w/1000,`0,5067 × (19,5² − 5²) × ${w} / 1000`,.01,'u')},
+n38:r=>{const V=r(60,250,5),q=r(1500,3500,100);return T(`Riservolumet er ${V} m³. Booster pumper ${q} l/min. Hvor lang tid tar det å bytte volumet?`,'min',0,V*1000/q,`${V*1000} / ${q}`,.01,'u')},
+n39:r=>{const w=r(300,1500,50),m=r(1.2,1.6,.05);return T(`Gass med 0,20 sg fyller en ${w} m lang vertikal choke line som var full av ${f2(m)} sg slam. Hvor mye hydrostatisk trykk forsvinner i linjen?`,'bar',1,K*(m-.2)*w,`0,0981 × (${f2(m)} − 0,20) × ${w}`,.01,'c')},
+n40:r=>{const h=r(20,150,10),m=r(1.2,1.6,.05);return T(`Nivået i riseren faller ${h} m med ${f2(m)} sg slam og åpen BOP. Hvor mye faller BHP?`,'bar',1,K*m*h,`0,0981 × ${f2(m)} × ${h}`,.01,'u')},
+n41:r=>{const o=r(8,30,1),m=r(1.2,1.6,.05);return T(`Overbalansen er ${o} bar med ${f2(m)} sg slam. Hvor langt kan nivået i riseren falle før overbalansen er borte?`,'m',0,o/(K*m),`${o} / (0,0981 × ${f2(m)})`,.01,'u')},
+n42:r=>{const V=[38,57][r(0,1,1)],p=r(70,80,5),a=r(80,100,5),b=r(200,345,5);return T(`En akkumulatorflaske på ${V} l er forladet til ${p} bar. Den går fra ${b} til ${a} bar. Hvor mye væske gir den? Regn med Boyles lov og trykkene som oppgitt.`,'l',1,V*p/a-V*p/b,`${V} × ${p} / ${a} − ${V} × ${p} / ${b}`,.01,'u')},
+n43:r=>{const n=r(400,1200,50),v=r(14,26,1),a=Math.ceil(n/v);return{...T(`BOP-funksjonene krever ${n} l væske. Hver flaske gir ${v} l nyttig volum. Hvor mange flasker trengs?`,'flasker',0,a,`${n} / ${v} = ${f2(n/v)}, rundes opp`,.01,'u'),lo:a,hi:a}},
+n44:r=>{const p=r(70,100,5),w=r(300,1500,50);return T(`Forladetrykket er ${p} bar for bruk på overflaten. Hva må det være på ${w} m vanndyp når bare sjøvannstrykket (1,03 sg) kompenseres?`,'bar',0,p+K*SW*w,`${p} + 0,0981 × 1,03 × ${w}`,.01,'u')},
+n45:r=>{const P=r(300,900,50),c=[7,8,10][r(0,2,1)];return T(`Brønntrykket ved BOP er ${P} bar, og rammen har lukkeforhold ${c}:1. Hvilket hydraulisk trykk trengs for å overvinne brønntrykket?`,'bar',0,P/c,`${P} / ${c}`,.01,'u')},
+n46:r=>{const o=[5,5.5,5.875][r(0,2,1)];return T(`Du stripper inn én stand på 28 m med lukket ${nf(o,3)}" rør. Hvor mye må bleedes? Se bort fra tool joints.`,'l',0,.5067*o*o*28,`0,5067 × ${nf(o,3)}² × 28`,.01,'m')},
+n47:r=>{const o=[5,5.5,5.875][r(0,2,1)],P=r(20,100,5);return T(`Brønntrykket er ${P} bar under et stengt element rundt lukket ${nf(o,3)}" rør. Hvor stor er kraften oppover? Bruk areal i cm² = 5,067 × OD².`,'kN',0,P*5.067*o*o/100,`${P} × 5,067 × ${nf(o,3)}² / 100`,.015,'m')},
+n48:r=>{const p=r(3,10,1),m=r(1.2,1.6,.05),c=r(22,26,.5);return T(`Volumetrisk metode: arbeidstrykk ${p} bar, slam ${f2(m)} sg, ringromskapasitet ${f1(c)} l/m. Hvor mye slam bleedes per trinn?`,'l',0,p/(K*m)*c,`${p} / (0,0981 × ${f2(m)}) × ${f1(c)}`,.01,'m')},
+n49:r=>{const v=r(500,2000,100),m=r(1.2,1.6,.05),c=r(24,38,1);return T(`Du smører inn ${v} l slam på ${f2(m)} sg der kapasiteten er ${c} l/m. Hvor mye kan trykket bleedes ned etterpå?`,'bar',1,K*m*v/c,`0,0981 × ${f2(m)} × ${v} / ${c}`,.01,'m')},
+n50:r=>{const s=r(10,50,5),d=r(2000,4500,100);return T(`SIDPP er ${s} bar ved ${d} m TVD. Hva er kick-intensiteten i sg?`,'sg',3,s/(K*d),`${s} / (0,0981 × ${d})`,.01,'s')},
+n51:r=>{const s=r(20,40,5),i=s+r(25,45,1),m=r(1.2,1.5,.05),k=+(m+r(.05,.15,.01)).toFixed(2);return T(`Avlest ICP er ${i} bar og SIDPP ${s} bar. Slam ${f2(m)} sg, kill-slam ${f2(k)} sg. Hva blir korrigert FCP?`,'bar',1,(i-s)*k/m,`(${i} − ${s}) × ${f2(k)} / ${f2(m)}`)},
+n52:r=>{const i=r(55,80,1),f=r(25,40,1),n=r(1000,1800,100),x=r(200,900,100);return T(`ICP ${i} bar, FCP ${f} bar, ${n} slag til bit. Hva skal DP-trykket være etter ${x} slag med kill-slam?`,'bar',1,i-(i-f)*x/n,`${i} − (${i} − ${f}) × ${x} / ${n}`)},
+n53:r=>{const p=r(20,45,1),a=r(35,50,5),b=r(15,30,5);return T(`SCR-trykket er ${p} bar ved ${a} spm. Omtrent hva er det ved ${b} spm? Regn med kvadratisk sammenheng.`,'bar',1,p*(b/a)**2,`${p} × (${b} / ${a})²`,.02)},
+n54:r=>{const p=r(20,45,1),m=r(1.2,1.4,.05),k=+(m+r(.05,.2,.05)).toFixed(2);return T(`SCR-trykket er ${p} bar med ${f2(m)} sg slam. Omtrent hva blir det når slamvekten økes til ${f2(k)} sg?`,'bar',1,p*k/m,`${p} × ${f2(k)} / ${f2(m)}`)},
+n55:r=>{const M=r(60,95,1),s=r(15,30,5),m=r(1.2,1.5,.05);return T(`MAASP er ${M} bar, dimensjonerende SIDPP ${s} bar, slam ${f2(m)} sg og gassgradient 0,020 bar/m. Hva er maks influkshøyde ved skoen?`,'m',0,(M-s)/(K*m-.02),`(${M} − ${s}) / (0,0981 × ${f2(m)} − 0,020)`,.01,'s')},
+n56:r=>{const m=r(1.25,1.45,.01),x=+(m+r(.15,.35,.05)).toFixed(2),d=r(1200,2600,100);return T(`Brønnen er drept med ${f2(m)} sg. Maks slamvekt ved sko er ${f2(x)} sg, og skoen står på ${d} m TVD. Hva er ny statisk MAASP?`,'bar',1,(x-m)*K*d,`(${f2(x)} − ${f2(m)}) × 0,0981 × ${d}`,.01,'s')},
+n57:r=>{const m=r(1.2,1.5,.05),d=r(1200,2600,100),s=r(20,60,5);return T(`SICP er ${s} bar, og influksen står under skoen. Slam ${f2(m)} sg, sko på ${d} m TVD. Hva er trykket ved skoen?`,'bar',1,s+K*m*d,`${s} + 0,0981 × ${f2(m)} × ${d}`,.005,'s')},
+n58:r=>{const m=r(1.2,1.5,.05),d=r(1200,2600,100),s=r(20,60,5);return T(`SICP er ${s} bar med ${f2(m)} sg slam over influksen. Skoen står på ${d} m TVD. Hva er EMW ved skoen?`,'sg',2,m+s/(K*d),`${f2(m)} + ${s} / (0,0981 × ${d})`,.001,'s')},
+n59:r=>{const V=r(150,350,25),m=r(1.2,1.5,.05),k=+(m+r(.05,.15,.01)).toFixed(2);return T(`${V} m³ slam skal vektes fra ${f2(m)} til ${f2(k)} sg med barytt (4,2 sg). Hvor mange tonn barytt trengs?`,'tonn',1,V*4.2*(k-m)/(4.2-k),`${V} × 4,2 × (${f2(k)} − ${f2(m)}) / (4,2 − ${f2(k)})`,.015)},
+n60:r=>{const t=r(20,90,5);return T(`Du blander inn ${t} tonn barytt med 4,2 sg. Hvor mye øker slamvolumet?`,'m³',1,t/4.2,`${t} / 4,2`)},
+});
+FORMULAS.push(['CLF','SCR via choke line − SCR via riser'],['Choketrykk på kill rate','SICP − CLF'],['Dynamisk grense ved sko','MAASP − CLF'],['CLF ved ny rate','CLF × (ny spm / gammel spm)²'],['CLF med kill-slam','CLF × KMW / ρ'],['Tap ved frakobling','0,0981 × (ρ × (vanndyp + luftgap) − ρsjø × vanndyp)'],['Riser margin','(ρ × (vanndyp + luftgap) − ρsjø × vanndyp) / (TVD − luftgap − vanndyp)'],['Migrasjonshastighet','trykkøkning per time / (0,0981 × ρ)'],['ECD','ρ + ringromsfriksjon / (0,0981 × TVD)'],['Volum per trinn, volumetrisk','arbeidstrykk / (0,0981 × ρ) × kapasitet'],['Akkumulator','V × Pforlading / Pmin − V × Pforlading / Pmaks'],['Kapasitet','0,5067 × ID² (tommer gir l/m)'],['Ringrom','0,5067 × (Dhull² − OD²)']);
+// Mer troverdige feilsvar: erstatter det korteste feilsvaret, så riktig svar ikke røpes av lengden.
+`g10|Innestenging og Wait and Weight når primærkontrollen er tapt
+s6|Der hullet har størst avvik fra vertikalen
+s7|Største pit gain du kan ha før brønnen må stenges inn på riggen
+k1|Gassnivået øker i forbindelsene mens flowen er normal
+k4|Slammet har fått høyere gelstyrke
+i3|SICP gjelder bare når pumpene går med kill rate
+i4|Ringrommet har mer slam og dermed mer hydrostatikk
+i7|Pump raskt til SICP når MAASP, og les DP-trykket der
+i9|Slamsøylen, trip tank og flowmåler
+i11|SCR-trykk, CLF, slamvekt og pumperate
+m4|SIDPP er lik CLF, og SICP er lik MAASP
+m5|Kill-slammet har ikke nådd ned til bit ennå
+m10|Den gir alltid kortest tid med trykk i brønnen
+m14|Volumet av slammet som fylles inne i røret
+m15|Å flytte gassen ned igjen mot formasjonen
+m16|Justerer i små steg hvert femte sekund til DP svarer
+g12|Lengden på riseren pluss MD under BOP
+g14|Det er uendret, så lenge riseren var full før frakoblingen
+g17|Kortere åpent hull med samme diameter
+g22|Overlagringstrykket er størst rett over gassen i reservoaret
+g25|Slamvekten målt i pit gjelder nøyaktig i hele brønnen
+g28|Pit gain blir større enn i en permeabel sone på samme tid
+g29|Slamvolum i pit, pumpetrykk og størrelsen på dysene
+s12|For å gi formasjonen tid til å bygge opp poretrykk
+s15|Fortsette, men ta flowcheck ved hver forbindelse
+s16|Slamvolumet som er igjen i aktivt system
+s17|På standrøret mens du sirkulerer med kill rate
+s21|Poretrykket i dypere soner øker når skoen ryker
+s23|Å beregne hvor mye sement som trengs i squeeze
+s24|Når choketrykket er høyere enn SIDPP og stabilt
+s25|Steng inn og vent til gassen har migrert til BOP
+s27|Trekk den laveste verdien fra den høyeste
+k12|Slammet i riseren skjuler all strømning fra brønnen
+k13|Å øke alarmgrensen til den ikke lenger slår ut i sjøgang
+k15|Gassen øker viskositeten og stopper returflowen
+k18|Du får for høy pumperate når hullet skal fylles
+k20|Bare når trip sheet viser mer enn 1 m³ avvik
+k21|Hydrostatisk trykk øker brått når BHA passerer
+k22|Formasjonen har høyere permeabilitet enn antatt over skoen
+k23|Gass som frigjøres når bit borer ut en ny gassførende sand
+k25|Trekk overføringen fra pit-volumet og bor videre uten flowcheck
+k26|Den øker raskere enn normalt i skifer
+k28|Ber mudlogger følge med til pit har økt med 1 m³
+k29|Kicket vil vises tidligere, fordi riseren har stort volum
+k30|Viser hvilken formasjon du borer i ut fra gassens sammensetning
+k31|Boring med én person som bare følger med på pit
+k32|Øk trykket i casingen og fortsett med å fjerne BOP som planlagt
+i12|Test-ventilen i choke manifold på riggen
+i14|Den er det eneste elementet som kan låses mekanisk
+i16|SICP faller når strengens vekt hviler på rammen
+i17|Slamvekt, SCR-trykk, CLF og pumpens slagvolum
+i18|Den hindrer at failsafe-ventilene kan åpne
+i20|Influksen er i borestrengen, og kill-slam må pumpes straks
+i21|Gass i ringrommet og rent slam i hele strengen
+i22|Hvert tiende minutt det første døgnet
+i23|Kill-slammet når ikke fram til bit før skoen er passert
+i24|Det er innestengt trykk som må bleedes helt til null
+i28|Inside-BOP i stengt stilling, montert på en ekstra stand
+i29|Choke line kan ikke brukes når vektrør står i BOP
+i31|Om slamvekten i riseren er lik kill-slamvekten
+i32|Åpne failsafe-ventilene på booster line og bleede av trykket i riseren
+i33|For å la gassen passere elementet i små porsjoner
+i34|Beregningen av hydrostatisk trykk i strengen
+m23|Failsafe-ventilene struper strømmen inn i linjen
+m24|For å gi gassen tid til å løse seg i slammet
+m25|Bleede kill line til null og åpne diverteren mot sjøen
+m26|Gass trenger gjennom ram-pakningene fra riseren over BOP
+m27|Den løses i riserslammet og øker trykket på bunnen av brønnen
+m29|Holde DP-trykket på den gamle verdien ved å justere choken trinnvis
+m31|Delvis plugget dyse i bit eller choke
+m34|For høy CLF i kill line
+m35|Det øker bare etter at gassen har passert BOP
+m36|Å måle hvor mye gass som er løst i slammet
+m37|Trykket i choke line øker til MAASP på få sekunder
+m39|Steng choken og la SIDPP og SICP stige like mye
+m42|Åpne diverteren og sirkuler riseren med booster
+m43|At influksen presses opp i borestrengen og gjennom floaten
+r9|Ja, fordi riseren står i forbindelse med choken
+r15|KMW er lavere enn opprinnelig slamvekt
+r18|Den gir for høy kill-slamvekt i horisontale brønner
+u1|Den nedre delen av stakken med shear ram og connector
+u4|Den kan stenge ram uten hydraulisk trykk på stakken
+u5|Tap av hydraulisk trykk i én pod mens signalet er i orden
+u6|At DP-operatøren melder gul alarm
+u7|En ventil som stenger når riseren mister trykk
+u8|Den skal bare brukes når strengen er trukket over BOP på forhånd
+u11|Kompenserer for hiv i borestrengen
+u12|Demper bevegelsen i borestrengen
+u13|For å se når slip joint er helt ute eller helt inne
+u14|Å lese statisk trykk ved BOP under en kill
+u15|At ECD i riseren er for høy under boring
+u17|En ventil som låses mekanisk i åpen stilling under boring
+u18|For å kunne fylle riseren raskere etter en frakobling
+u19|Trykket ved rammen kan ikke leses på riggen
+u22|For å hindre at tool joint treffer annular under LMRP
+u23|Øke trykkratingen når brønnen stenges inn
+u26|For å gi jevnt trykk til choke og kill line under en kill
+u27|Slammet i BOP presser væsken tilbake i flasken
+u30|Lukketrykket er høyere enn det trenger å være
+u32|Hydraulisk trykk holdes på lukkesiden til brønnen er drept
+u34|Styre alle funksjoner via kabelen til den gule poden
+u35|Å måle avstanden mellom tool joint og stengt ram
+u36|Høy slamvekt gjør at røret kuttes før rammen er stengt
+u38|Den viser hvor strengen står i forhold til ram
+u39|Korrosjon i wellhead etter lang tid i sjøvann
+u40|Å vise at pakningene holder maks brønntrykk
+u41|Lavtrykkstesten viser lukketiden, og høytrykkstesten viser lekkasjen
+u42|Øke lukketrykket over grensen til testen blir godkjent
+u43|Jackupen har BOP på dekk og trenger derfor ingen choke line
+u44|Kill-slam i choke og kill line og full akkumulatorbank
+c1|Trykktapet når slam sirkuleres ned strengen og ut dysene
+c2|Trykk via riser delt på trykk via choke line
+c3|Choken tar opp all friksjon før den når brønnen
+c7|Å holde choketrykket på SICP og godta økt trykk ved skoen
+c8|Muligheten til å holde pumperaten konstant under killen
+c10|Pumpe ned strengen og ta retur opp choke line med stengt annular
+c12|CLF blir lavere fordi feststoffet er ute av slammet
+c13|Trykket på choken pluss friksjonen i choke line og riser
+c15|Den faller fordi kill line også får friksjon
+c16|Den øker lineært med gassvolumet og kan beregnes på forhånd
+c17|Choken reagerer ikke før gassen har nådd overflaten
+c21|Etter hver flowcheck, uansett om slam eller dybde er endret
+c24|Den reduseres med summen av CLF og SICP til influksen er ute
+c25|Choken er plugget, og trykket må ned ved å øke pumperaten
+c26|Tid til kill-slammet når overflaten
+c28|MAASP må regnes om med den nye linjediameteren
+h1|Hold BOP åpen og sirkuler gassen ut med full pumperate
+h2|Ellers går gassen tilbake gjennom BOP til brønnen
+h4|Den senker frysepunktet, så hydrater ikke kan oppdages
+h5|BHP øker, fordi gassen trekker slam opp gjennom BOP
+h6|Raskt med høyeste booster-rate, så gassen ikke rekker å ekspandere
+h7|Oljebasert slam, høyt trykk og høy temperatur ved BOP
+h8|I mud gas separator og ventilasjonslinjen
+h10|Sirkulere kaldt sjøvann forbi pluggen med høy rate
+h11|Kill-slammet mister tetthet når det står i strengen
+h12|Gass som siver ut av slammet i riseren under boring
+h13|Gassen vil da fryse til hydrat i hele hullet
+h14|Sjøvannet gir høyere BHP enn slam i en full riser
+h15|Pilothullet gir plass til å sette BOP før gassonen er nådd
+h16|Lav pumperate gir gassen tid til å stige ut
+h17|Nedstrøms og i le av gasskyen, så den kan følges med ROV
+h18|Slam som strømmer ut av riseren i slip joint
+h19|DP-trykket faller når brønnen strømmer
+h20|Avstanden mellom dagens slamvekt og bruddtrykket ved skoen
+h21|Riser margin gjelder bare brønner med overflate-BOP
+h22|Fortsett boringen til gassen er bekreftet av detektorene på dekk
+b1|En avstand mellom brønnen og boligkvarteret som er godkjent
+b2|Et element som bare brukes i sekundærbarrieren
+b3|Trykkene som ble lest under siste kick og hvem som var på vakt
+b4|Bruk samme resultat fra en tilsvarende brønn i feltet
+b5|Å vise at pumpene kan holde testtrykket i avtalt tid
+b6|Bleeder DP-trykket til null og godkjenner når det er stille i ett minutt
+b7|Forventet boretid og neste casingpunkt
+b9|Ja, hvis returen var full under hele jobben
+b10|Godkjenning fra borer og beskjed til neste skift
+b11|Dokumentet som viser hvordan utstyr skal overføres mellom rigg og fartøy
+b12|De viser om skoen tåler trykket ved et kick
+b13|Senker pit-alarmen slik at neste øvelse går fortere
+b14|Forventet tid til killen er ferdig og planen for neste seksjon
+b15|At det holder å følge med på pit-trenden videre
+b16|Overta choken selv, så én person har kontroll på alle trykkene
+b17|Slamkostnad, tidsplan og innhold i morgenrapporten
+b18|Juster kill-slamvekten til trykkene passer med planen
+b19|Å stole mer på instrumentene enn på egen erfaring fra brønner
+b20|For å dokumentere ordre slik at loggen kan sløyfes
+b21|La dem være av, men be borer følge ekstra godt med på pit
+b22|Hvor lang tid utstyret bruker fra boredekk til skoen
+b24|En egen rigg ligger klar ved brønnen under hele boringen
+u3|Den ene styrer choke line, den andre kill line
+u10|Hold posisjonen og vent på ordre fra land
+m9|Når skoen står dypt og åpent hull er kort`.split('\n').forEach(l=>{const [id,t]=l.split('|'),m=MC.find(x=>x[0]===id);if(!m)throw Error(id);let k=1;for(let i=2;i<4;i++)if(m[3][i].length<m[3][k].length)k=i;m[3][k]=t});
+
+</script><script>
+{
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a };
+const rnd = (a,b,s) => +(a+s*Math.floor(Math.random()*(Math.round((b-a)/s)+1))).toFixed(4);
+const BANK = {};
+MC.forEach(([id,t]) => BANK[id]={id,t,k:'mc'}); ORD.forEach(([id,t]) => BANK[id]={id,t,k:'ord'}); Object.keys(GEN).forEach(id => BANK[id]={id,t:GEN[id](rnd).t||'r',k:'num'});
+const IDS = Object.keys(BANK), PASS = 70, EXAM = {mc:20,num:8,ord:2,min:45};
+
+// ---- Fremgang: p[id]=[riktig sist 0/1, antall forsøk, tid]. Lokalt, og privat på kontoen når det går.
+const LS = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}} };
+let P = LS.get('iadc-p') || {p:{},x:[]}, S = null, ref = null, ready = false, busy = false, again = false, saved = 'Fremgangen lagres i denne nettleseren';
+const merge = (a,b) => { const z=Math.max(a.z||0,b.z||0), p={}; for(const s of [a.p,b.p||{}]) for(const i in s) if(s[i][2]>z&&(!p[i]||s[i][2]>p[i][2])) p[i]=s[i];
+  const x=[...new Map([...(a.x||[]),...(b.x||[])].map(e=>[e.t,e])).values()].filter(e=>e.t>z).sort((m,n)=>m.t-n.t).slice(-30); return {p,x,z} };
+const note = () => { const e=$('#saved'); if(e) e.textContent=saved };
+async function push(){ if(!ref||!ready) return; if(busy){again=true;return} busy=true;
+  try{ await ref.set(JSON.parse(JSON.stringify(P))); saved='Fremgangen er lagret på kontoen din' }catch{ saved='Fremgangen lagres i denne nettleseren' }
+  busy=false; note(); if(again){again=false;push()} }
+const store = () => { LS.set('iadc-p',P); push() };
+const mark = (id,ok) => { P.p[id]=[ok?1:0,(P.p[id]?.[1]||0)+1,Date.now()] };
+(async()=>{ try{ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]); if(!db||!user) return; const id=await user.id(); if(!id) return;
+  const who=LS.get('iadc-u'); if(who&&who!==id){ P={p:{},x:[]}; LS.set('iadc-s',null); if(!S) home() } LS.set('iadc-u',id); // delt PC: ikke bland fremgangen til to personer
+  ref=db.doc('data/users/'+id+'/fremgang');
+  ref.onSnapshot(s=>{ if(s.metadata?.fromCache) return; const first=!ready, r=s.exists?s.data():{p:{},x:[]}, before=JSON.stringify(P); P=merge(P,r); ready=true; LS.set('iadc-p',P);
+    saved='Fremgangen er lagret på kontoen din'; if(first&&((P.z||0)>(r.z||0)||Object.keys(P.p).some(i=>!r.p?.[i]||r.p[i][2]<P.p[i][2]))) push(); if(!S&&JSON.stringify(P)!==before) home(); else note() },()=>{});
+}catch{} })();
+
+// ---- Lag økter
+const make = id => { const b=BANK[id];
+  if(b.k==='mc'){const m=MC.find(x=>x[0]===id);return{...b,q:m[2],o:shuf(m[3]),a:m[3][0],e:m[4]}}
+  if(b.k==='ord'){const m=ORD.find(x=>x[0]===id);let o;do o=shuf(m[3]);while(o.join()===m[3].join());return{...b,q:m[2],o,a:m[3],e:m[4]}}
+  return {...b,...GEN[id](rnd),t:b.t} };
+const rank = i => !P.p[i]?1:P.p[i][0]?2:0; // feil først, så nye, så eldste riktige
+const pick = (ids,n) => shuf(ids).sort((a,b)=>rank(a)-rank(b)||(rank(a)===2?P.p[a][2]-P.p[b][2]:0)).slice(0,n);
+const wrong = () => IDS.filter(i=>P.p[i]&&!P.p[i][0]);
+const start = (name,ids,exam) => { S={name,exam:!!exam,qs:ids.map(make),i:0,ans:ids.map(()=>({})),end:exam?Date.now()+EXAM.min*6e4:0,done:false}; keep(); draw() };
+const keep = () => LS.set('iadc-s',S&&!S.done?S:null);
+const LINK = location.href.split(/[?#]/)[0], MSG = `Her er en quiz for deg som skal ta trykkontroll-eksamen (IWCF eller IADC) med subsea-BOP. Den har ${IDS.length} oppgaver, regning med nye tall hver gang og øveprøve på tid:\n${LINK}`;
+const go = { del:async()=>{const o=$('#delt');try{await navigator.clipboard.writeText(MSG);o.textContent='Kopiert. Lim inn meldingen der du vil sende den.'}catch{o.innerHTML=`Nettleseren stoppet kopieringen. Marker og kopier lenken selv: <a href="${LINK}">${LINK}</a>`}},
+  ove:()=>start('Øving',shuf(pick(IDS,10))), ove25:()=>start('Øving',shuf(pick(IDS,25))),
+  nullstill:()=>{const b=$('[data-go=nullstill]');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette fremgangen';return}P={p:{},x:[],z:Date.now()};LS.set('iadc-s',null);store();home()}, regn:()=>start('Regning',pick(Object.keys(GEN),10)), feil:()=>start('Repetisjon',pick(wrong(),10)),
+  prove:()=>{const f=k=>shuf(IDS.filter(i=>BANK[i].k===k)).slice(0,EXAM[k]);const mc=Object.keys(TOPICS).flatMap(t=>shuf(IDS.filter(i=>BANK[i].k==='mc'&&BANK[i].t===t)).slice(0,EXAM.mc/10));start('Øveprøve',shuf([...mc,...f('num'),...f('ord')]),true)},
+  fortsett:()=>{S=LS.get('iadc-s');S?draw():home()}, hjem:()=>{keep();S=null;home()}, avslutt:()=>{S.done=true;finish()},
+  forrige:()=>{S.i--;keep();draw()}, neste:()=>next(), sjekk:()=>check(), angre:()=>{S.ans[S.i].v.pop();keep();draw()} };
+
+// ---- Regneuttrykk i svarfeltet: 25*1,41/1,30
+function calc(str){ const s=str.replace(/\s/g,'').replace(/,/g,'.').replace(/[×x]/gi,'*').replace(/[÷:]/g,'/').replace(/−/g,'-'); let i=0;
+  const num=()=>{ if(s[i]==='-'){i++;return -num()} if(s[i]==='('){i++;const v=add();if(s[i++]!==')')throw 0;return v} const m=/^\d*\.?\d+|^\d+\.?/.exec(s.slice(i)); if(!m)throw 0; i+=m[0].length; return +m[0] };
+  const mul=()=>{let v=num();while(s[i]==='*'||s[i]==='/')v=s[i++]==='*'?v*num():v/num();return v};
+  const add=()=>{let v=mul();while(s[i]==='+'||s[i]==='-')v=s[i++]==='+'?v+mul():v-mul();return v};
+  try{ const v=add(); return i===s.length&&isFinite(v)?v:null }catch{ return null } }
+const has = (q,a) => q.k==='ord'?a.v?.length===q.a.length:q.k==='num'?calc(a.v||'')!==null:a.v!=null;
+const right = (q,a) => { if(!has(q,a)) return false; if(q.k==='mc') return a.v===q.a; if(q.k==='ord') return a.v.join('|')===q.a.join('|');
+  const v=calc(a.v), r=q.id==='n3'?+v.toFixed(4):v; return r>=q.lo-1e-9&&r<=q.hi+1e-9 };
+function check(){ const q=S.qs[S.i],a=S.ans[S.i]; if(!has(q,a)||a.c) return; a.c=1; a.ok=right(q,a); mark(q.id,a.ok); store(); keep(); draw() }
+function next(){ if(S.i<S.qs.length-1){S.i++;keep();draw()} else {S.done=true;finish()} }
+function finish(){ if(S.exam) S.qs.forEach((q,i)=>{const a=S.ans[i];a.ok=right(q,a);if(has(q,a))mark(q.id,a.ok)});
+  if(S.exam){P.x=[...P.x,{t:Date.now(),r:S.ans.filter(a=>a.ok).length,n:S.qs.length}].slice(-30)} store(); keep(); draw() }
+
+// ---- Manometer: 0–100 %, grense ved 70
+const pol=(v,r)=>{const a=(135+v*2.7)*Math.PI/180;return [150+r*Math.cos(a),150+r*Math.sin(a)].map(n=>n.toFixed(1))};
+const arc=(a,b,r)=>`M${pol(a,r)}A${r} ${r} 0 ${(b-a)*2.7>180?1:0} 1 ${pol(b,r)}`;
+const gauge=(v,label,sub)=>{ let t=''; for(let i=0;i<=100;i+=2){const M=i%10===0,[x,y]=pol(i,118),[X,Y]=pol(i,M?102:110);t+=`<path d="M${x} ${y}L${X} ${Y}" stroke="#14262a" stroke-width="${M?3:1.3}"/>`;if(i%20===0){const[a,b]=pol(i,86);t+=`<text x="${a}" y="${+b+6}" font-size="18">${i}</text>`}}
+  return `<svg class="gauge" viewBox="0 0 300 300" role="img" aria-label="${label}: ${v} prosent. Bestått-grense ${PASS} prosent"><circle cx="150" cy="154" r="146" fill="#05282e"/><circle cx="150" cy="150" r="146" fill="#aab6b8"/><circle cx="150" cy="150" r="136" fill="#6f7f82"/><circle cx="150" cy="150" r="131" fill="#fbfcfa"/>
+  <path d="${arc(PASS,100,124)}" stroke="#13804f" stroke-width="9" fill="none"/><g text-anchor="middle" font-weight="600" fill="#14262a">${t}<text x="150" y="222" font-size="34" font-weight="700">${v} %</text><text x="150" y="243" font-size="14" font-weight="500">${sub}</text></g>
+  <g transform="rotate(${-135+v*2.7} 150 150)"><path d="M146 172L150 44L154 172Z" fill="#e63c14"/></g><circle cx="150" cy="150" r="13" fill="#14262a"/><circle cx="147" cy="147" r="4" fill="#7d8f93"/></svg>` };
+
+const bar = (t,ok,n,act) => `<${act?'button':'div'} class="topic" ${act?`data-topic="${t}"`:''}><b>${TOPICS[t]}</b><span>${ok} av ${n}</span><i><u style="width:${n?ok/n*100:0}%"></u></i></${act?'button':'div'}>`;
+function home(){ const ok=IDS.filter(i=>P.p[i]?.[0]).length, w=wrong().length, seen=IDS.filter(i=>P.p[i]).length, sess=LS.get('iadc-s'), last=P.x.slice(-5).reverse();
+  document.body.className='';
+  app.innerHTML=`<section class="hero"><div class="in"><div><h1 tabindex="-1">IWCF &amp; IADC quiz subsea</h1><p>${seen?`Du har svart på ${seen} av ${IDS.length} oppgaver. Nåla viser hvor mange du hadde riktig sist.`:`${IDS.length} oppgaver på Supervisor-nivå for flyterigg med subsea-BOP. Nåla stiger når du svarer riktig. Grønt felt starter på 70 %.`}</p>
+  <div class="acts">${sess?`<button class="go" data-go="fortsett">Fortsett ${esc(sess.name.toLowerCase())}</button>`:''}<button class="${sess?'':'go'}" data-go="ove">Øv på 10</button><button data-go="ove25">Øv på 25</button><button data-go="prove">Ta øveprøve</button><button data-go="regn">Bare regning</button><button data-go="feil" ${w?'':'disabled'}>Repeter feil (${w})</button></div>
+  <p class="fine">Øveprøven har 30 spørsmål på ${EXAM.min} minutter, uten fasit underveis.</p></div>${gauge(Math.round(ok/IDS.length*100),'Mestring','riktig sist')}</div></section>
+  <section class="in body"><h2>Velg tema</h2><div class="topics">${Object.keys(TOPICS).map(t=>{const l=IDS.filter(i=>BANK[i].t===t);return bar(t,l.filter(i=>P.p[i]?.[0]).length,l.length,1)}).join('')}</div>
+  ${last.length?`<h2>Siste øveprøver</h2><ul class="hist">${last.map(e=>{const v=Math.round(e.r/e.n*100);return`<li><span>${new Date(e.t).toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}</span><b>${v} %</b><span>${v>=PASS?'Bestått':'Ikke bestått'}</span></li>`}).join('')}</ul>`:''}
+  <h2>Del med en kollega</h2><p>Kopier en ferdig melding med lenke, og lim den inn i e-post, Teams eller SMS.</p><button data-go="del">Kopier melding og lenke</button><p class="fine" id="delt" role="status">Lenke: <a href="${LINK}">${LINK}</a></p>
+  <details><summary>Formelark (metrisk)</summary>${sheet()}</details>
+  <p class="fine">Til øving. Oppgavene er skrevet med hjelp av AI og er ikke hentet fra offisielle prøver. Appen er uavhengig og ikke godkjent av eller tilknyttet IWCF eller IADC. Kontroller mot kursmateriellet ved tvil. I arbeid gjelder alltid riggens godkjente prosedyrer og kill sheet. <span id="saved">${saved}</span>. Bare du ser resultatene dine.</p><button data-go="nullstill">Nullstill fremgang</button></section>` }
+const sheet = () => `<dl>${FORMULAS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+
+const show = (q,a) => q.k==='mc'?esc(a.v??'Ikke besvart'):q.k==='num'?(has(q,a)?esc(nf(calc(a.v),Math.max(q.d,1))+' '+q.u):'Ikke besvart'):(a.v?.length?a.v.map((s,i)=>`${i+1}. ${esc(s)}`).join('<br>'):'Ikke besvart');
+const key = q => q.k==='mc'?esc(q.a):q.k==='num'?esc(nf(q.a,q.d)+' '+q.u):q.a.map((s,i)=>`${i+1}. ${esc(s)}`).join('<br>');
+function draw(){ if(S.done) return result(); const q=S.qs[S.i],a=S.ans[S.i],n=S.qs.length,lock=!!a.c; document.body.className='quiz'; let h='';
+  if(q.k==='mc') h=`<div class="opts">${q.o.map((o,i)=>`<button data-opt="${i}" aria-pressed="${a.v===o}" ${lock?'disabled':''} class="${lock?(o===q.a?'ok':a.v===o?'bad':''):''}"><kbd>${'ABCD'[i]}</kbd><span>${esc(o)}${lock&&o===q.a?' <em>Riktig</em>':lock&&a.v===o?' <em>Ditt svar</em>':''}</span></button>`).join('')}</div>`;
+  if(q.k==='num') h=`<label for="svar">Svar i ${esc(q.u)}</label><div class="num"><input id="svar" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(a.v||'')}" ${lock?'disabled':''} aria-describedby="ut"><span>${esc(q.u)}</span></div><p class="fine" id="ut"></p>`;
+  if(q.k==='ord'){ const v=a.v||[]; h=`<p class="fine">Trykk på stegene i den rekkefølgen de skal gjøres.</p><div class="opts">${q.o.map((o,i)=>{const p=v.indexOf(o);return`<button data-step="${i}" ${lock||p>=0?'disabled':''} class="${p>=0?'set':''} ${lock?(q.a[p]===o?'ok':'bad'):''}"><kbd>${p>=0?p+1:'–'}</kbd><span>${esc(o)}</span></button>`}).join('')}</div>${lock?'':`<button data-go="angre" ${v.length?'':'disabled'}>Angre siste</button>`}` }
+  const lastQ=S.i===n-1, un=S.exam?S.qs.filter((q,i)=>!has(q,S.ans[i])).length:0;
+  app.innerHTML=`<header class="bar"><div class="in"><button data-go="hjem">Til forsiden</button><span>${S.i+1} av ${n}</span>${S.exam?'<b id="tid"></b>':`<b>${S.ans.filter(a=>a.ok).length} riktige</b>`}</div><i><u style="width:${(S.i+(lock?1:0))/n*100}%"></u></i></header>
+  <main class="in q"><p class="fine">${TOPICS[q.t]}</p><h1 tabindex="-1">${esc(q.q)}</h1>${h}
+  ${lock?`<div class="fasit ${a.ok?'ok':'bad'}" role="status"><b>${a.ok?'Riktig':'Feil'}</b>${q.k!=='mc'&&!a.ok?`<p>Riktig svar:<br>${key(q)}</p>`:''}<p>${esc(q.e)}</p></div>`:''}
+  <div class="acts">${S.exam?`<button data-go="forrige" ${S.i?'':'disabled'}>Forrige</button>${lastQ?`<button class="go" data-go="avslutt">Lever prøven</button>`:`<button class="go" data-go="neste">Neste</button>`}`:lock?`<button class="go" data-go="neste">${lastQ?'Se resultatet':'Neste spørsmål'}</button>`:`<button class="go" id="sjekk" data-go="sjekk" ${has(q,a)?'':'disabled'}>Sjekk svaret</button>`}</div>
+  ${S.exam&&lastQ?`<p class="fine" id="ub">${un?`${un} spørsmål mangler svar.`:'Alle spørsmål er besvart.'}</p>`:''}
+  ${!S.exam&&q.k==='num'?`<details><summary>Formelark</summary>${sheet()}</details>`:''}</main>`;
+  live(); tick(); (q.k==='num'&&!lock?$('#svar'):$('h1')).focus({preventScroll:true}); }
+function live(){ const e=$('#svar'); if(!e) return; const q=S.qs[S.i], v=calc(e.value), o=$('#ut'); o.textContent=!e.value?'Du kan skrive hele regnestykket, for eksempel 25*1,41/1,30':v===null?'Regnestykket er ikke ferdig ennå':/[^\d.,\s-]/.test(e.value)?`= ${nf(v,Math.max(q.d,2))} ${q.u}`:''; const b=$('#sjekk'); if(b) b.disabled=v===null }
+function result(){ const r=S.ans.filter(a=>a.ok).length,n=S.qs.length,v=Math.round(r/n*100); document.body.className='';
+  app.innerHTML=`<section class="hero"><div class="in"><div><h1 tabindex="-1">${S.exam?(v>=PASS?'Bestått øveprøve':'Ikke bestått ennå'):`${r} av ${n} riktige`}</h1><p>${S.exam?`Du fikk ${r} av ${n} riktige. Grensen her er ${PASS} %.`:r===n?'Alt satt. Prøv et nytt tema eller en øveprøve.':'Spørsmålene du bommet på, kommer først neste gang.'}</p>
+  <div class="acts"><button class="go" data-go="${wrong().length?'feil':'ove'}">${wrong().length?`Repeter feil (${wrong().length})`:'Øv på 10 nye'}</button><button data-go="hjem">Til forsiden</button></div></div>${gauge(v,'Resultat','riktige svar')}</div></section>
+  <section class="in body"><h2>Per tema</h2><div class="topics">${Object.keys(TOPICS).map(t=>{const x=S.qs.map((q,i)=>q.t===t?S.ans[i]:0).filter(Boolean);return x.length?bar(t,x.filter(a=>a.ok).length,x.length):''}).join('')}</div>
+  <h2>Gjennomgang</h2>${S.qs.map((q,i)=>`<details class="rev" ${S.ans[i].ok?'':'open'}><summary><em class="${S.ans[i].ok?'ok':'bad'}">${S.ans[i].ok?'Riktig':'Feil'}</em> ${esc(q.q)}</summary>${S.ans[i].ok?'':`<p><b>Ditt svar</b><br>${show(q,S.ans[i])}</p>`}<p><b>Riktig svar</b><br>${key(q)}</p><p>${esc(q.e)}</p></details>`).join('')}</section>`; $('h1').focus({preventScroll:true}); scrollTo(0,0) }
+function tick(){ const e=$('#tid'); if(!e||!S?.exam||S.done) return; const s=Math.max(0,Math.round((S.end-Date.now())/1000)); e.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')} igjen`; if(!s){S.done=true;finish()} }
+setInterval(tick,1000);
+
+app.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const d=b.dataset;
+  if(d.go){ const was=S; go[d.go](); if(S!==was||d.go==='neste'||d.go==='forrige') scrollTo(0,0) }
+  else if(d.topic){ start(TOPICS[d.topic],shuf(pick(IDS.filter(i=>BANK[i].t===d.topic),10))); scrollTo(0,0) }
+  else if(d.opt){ S.ans[S.i].v=S.qs[S.i].o[d.opt]; keep(); draw(); $(`[data-opt="${d.opt}"]`)?.focus({preventScroll:true}) }
+  else if(d.step){ const a=S.ans[S.i]; (a.v??=[]).push(S.qs[S.i].o[d.step]); keep(); draw() } });
+app.addEventListener('input',e=>{ if(e.target.id==='svar'){ S.ans[S.i].v=e.target.value; keep(); live() } });
+addEventListener('keydown',e=>{ if(!S||S.done||e.ctrlKey||e.metaKey||e.altKey) return; const q=S.qs[S.i],a=S.ans[S.i];
+  if(q.k==='mc'&&!a.c){ const i='1234'.includes(e.key)?e.key-1:'abcd'.indexOf(e.key.toLowerCase()); if(i>=0&&e.key.length===1) $(`[data-opt="${i}"]`)?.click() }
+  if(e.key==='Enter'&&(e.target.id==='svar'||e.target.tagName==='H1'||e.target===document.body)){ e.preventDefault(); $('.go')?.click() } });
+const hot=window.claude?.hot; hot?.snapshot?.(()=>({S}));
+const boot=d=>{ S=d?.S||null; S?draw():home() };
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+
+</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
